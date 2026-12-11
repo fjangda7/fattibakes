@@ -58,7 +58,7 @@ h2.section-title svg{width:22px; height:22px; flex:none;}
 .card .body{padding:16px 16px 14px;}
 .tag{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.5px; text-transform:uppercase;
   padding:4px 9px; border-radius:999px; border:2px solid var(--ink); margin-bottom:10px;}
-.tag.cupcakes{background:var(--pink);} .tag.cakes{background:var(--lav);} .tag.smoothies{background:var(--mint);}
+.tag.cupcakes{background:var(--pink);} .tag.cakes{background:var(--lav);} .tag.smoothies{background:var(--mint);} .tag.mains{background:var(--lemon);}
 .card h3{font-size:17px; line-height:1.35; margin-bottom:6px;}
 .card .meta{font-size:12.5px; color:var(--ink-soft); line-height:1.6;}
 .card .foot{margin-top:12px; font-size:12.5px; font-weight:700; color:#e7548a;}
@@ -263,7 +263,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12px; padding:26px 16
 </div>
 <script>
 /* Ingredient: {q, u, name, g?, pg?, dens?, note?}
-   u: cup | tbsp | tsp | ct | oz | g | ml | range(min/max)
+   u: cup | tbsp | tsp | ct | oz | lb | can | pkg | g | ml | range(min/max)
    g  = grams per cup (for cup -> grams conversion)
    pg = grams already printed in the recipe for that amount (preferred in grams mode)
    dens = g per ml for ml measures */
@@ -449,6 +449,117 @@ const RECIPES = [
     'Pipe onto cooled cupcakes or cover and refrigerate until ready to use.'
   ],
   note:'Optional: fold in 1½ cups of chopped strawberries (for 18 cupcakes) with the batter.'
+},
+{
+  id:'chili', name:'The Best Chili', cat:'mains', catLabel:'Main',
+  source:'Moribyan',
+  servings:6, servesLabel:'servings', eggs:0, step:0.5, min:0.5, max:3,
+  blurb:'Rich, smoky and loaded with beans — a proper big-pot chili.',
+  ingredients:[
+    {q:1, u:'tbsp', name:'olive oil'},
+    {q:1, u:'tbsp', name:'unsalted butter'},
+    {q:1, u:'ct', name:'red bell pepper, diced'},
+    {q:1, u:'ct', name:'jalapeño, deseeded and diced'},
+    {q:1.5, u:'tbsp', name:'garlic, minced'},
+    {q:2, u:'lb', name:'lean ground beef'},
+    {q:2.5, u:'tbsp', name:'chili powder'},
+    {q:2, u:'tsp', name:'smoked paprika'},
+    {q:2, u:'tsp', name:'cumin'},
+    {q:2, u:'tsp', name:'coriander'},
+    {q:1.5, u:'tsp', name:'oregano'},
+    {q:1, u:'tsp', name:'salt', note:'more or less to taste'},
+    {q:0.5, u:'tsp', name:'black pepper'},
+    {q:0.5, u:'tsp', name:'onion powder'},
+    {q:0, u:'ct', name:'pinch of cayenne powder, to taste'},
+    {q:1, u:'cup', name:'beef broth', g:240},
+    {q:2, u:'tbsp', name:'light brown sugar'},
+    {q:1, u:'can', name:'fire-roasted diced tomatoes'},
+    {q:1, u:'can', name:'tomato sauce'},
+    {q:0.5, u:'tbsp', name:'Worcestershire sauce'},
+    {q:1, u:'can', name:'black beans, rinsed and drained'},
+    {q:1, u:'can', name:'kidney beans, rinsed and drained'},
+    {min:1, max:2, u:'range', name:'tbsp cilantro, finely chopped'}
+  ],
+  steps:[
+    'Heat the olive oil and butter in a large pot over medium heat; once the butter melts, add the bell pepper, jalapeño and garlic and sauté 2–3 minutes.',
+    'Add the ground beef with all the spices — chili powder, smoked paprika, cumin, coriander, oregano, salt, black pepper, onion powder and cayenne — breaking up the meat as it browns for a few minutes.',
+    'Stir in the beef broth, brown sugar, fire-roasted tomatoes, tomato sauce and Worcestershire sauce; bring to a boil, then lower the heat, cover and simmer 35–45 minutes.',
+    'Add both cans of beans, stir, cover again and cook 20–30 minutes more.',
+    'Stir in the cilantro, taste and adjust the seasoning.',
+    'Serve in bowls with optional toppings: green onions, sour cream, cheddar cheese, more cilantro, a squeeze of lime, and corn chips for dipping.'
+  ]
+},
+{
+  id:'lemonloaf', name:'Lemon Loaf Cake', cat:'cakes', catLabel:'Cake',
+  source:'Moribyan',
+  servings:10, servesLabel:'slices', eggs:3, step:1/3, min:1/3, max:3,
+  blurb:'A Starbucks-style lemon loaf with a tangy glaze — bright, moist and easy to slice.',
+  ingredients:[
+    {q:1.75, u:'cup', name:'all-purpose flour', g:120},
+    {q:1, u:'tsp', name:'baking powder'},
+    {q:0.5, u:'tsp', name:'baking soda'},
+    {q:0.5, u:'tsp', name:'salt'},
+    {q:1, u:'pkg', name:'lemon instant pudding (3.2 oz)'},
+    {q:1.25, u:'cup', name:'white granulated sugar', g:200},
+    {q:3, u:'ct', name:'large eggs'},
+    {q:0.5, u:'cup', name:'vegetable oil', g:218},
+    {q:1, u:'cup', name:'sour cream', g:230},
+    {q:1, u:'tsp', name:'vanilla extract'},
+    {q:0.25, u:'cup', name:'lemon juice', g:240},
+    {q:2, u:'tbsp', name:'lemon zest'}
+  ],
+  frostingLabel:'Lemon Icing',
+  frostingServings:10,
+  frosting:[
+    {q:2, u:'cup', name:"confectioners' sugar", g:120},
+    {q:3, u:'tbsp', name:'lemon juice'},
+    {q:1, u:'tbsp', name:'whole milk'},
+    {q:1, u:'tsp', name:'vanilla extract'}
+  ],
+  steps:[
+    'Preheat the oven to 350°F (175°C).',
+    'Whisk the flour, baking powder, baking soda, salt and lemon pudding mix together in a large bowl.',
+    'In another bowl, beat the sugar, eggs, oil, sour cream, vanilla, lemon juice and lemon zest until smooth.',
+    'Add the dry ingredients to the wet and mix into a thick batter.',
+    'Line a loaf pan with parchment paper and pour in the batter.',
+    'Bake 55 minutes to 1 hour, until a toothpick in the centre comes out clean.',
+    'Let the cake cool about 1 hour before glazing.',
+    "Whisk the confectioners' sugar, lemon juice, milk and vanilla into a glaze.",
+    'Pour the glaze over the cooled cake, as much as you like.',
+    'Let the glaze set 5 minutes, then slice and serve.'
+  ]
+},
+{
+  id:'shakshuka', name:'Shakshuka', cat:'mains', catLabel:'Main',
+  source:'Moribyan',
+  servings:4, servesLabel:'servings', eggs:6, step:0.5, min:0.5, max:3,
+  blurb:'Eggs poached in a spiced tomato and pepper sauce, finished with herbs and dried mint.',
+  ingredients:[
+    {min:2, max:3, u:'range', name:'tbsp olive oil'},
+    {q:2, u:'tbsp', name:'tomato paste'},
+    {q:3, u:'ct', name:'tomatoes, diced'},
+    {q:1, u:'ct', name:'red bell pepper, diced'},
+    {q:2, u:'tsp', name:'minced garlic'},
+    {q:0.75, u:'cup', name:'water', g:240, note:'up to 1 cup'},
+    {q:0.25, u:'tsp', name:'turmeric'},
+    {q:1, u:'tsp', name:'paprika'},
+    {q:0.5, u:'tsp', name:'cumin'},
+    {q:0.5, u:'tsp', name:'ginger'},
+    {q:1, u:'tsp', name:'salt'},
+    {q:0.5, u:'tsp', name:'black pepper'},
+    {q:0, u:'ct', name:'dash of cayenne powder, to taste'},
+    {q:2, u:'tbsp', name:'cilantro, chopped'},
+    {q:2, u:'tbsp', name:'parsley, chopped'},
+    {q:6, u:'ct', name:'large eggs', note:'5–6'},
+    {q:0, u:'ct', name:'dried mint, for garnish (optional)'}
+  ],
+  steps:[
+    'Heat the olive oil in a deep pan over medium heat, add the tomato paste and sauté 2 minutes to cook off the acidity, then add the garlic and sauté briefly.',
+    'Stir in the tomatoes and red bell pepper and cook 4–6 minutes until softened.',
+    'Add the water and spices — turmeric, paprika, cumin, ginger, salt, black pepper and cayenne — mix and cook 2 more minutes; stir in the parsley and cilantro, then taste and adjust.',
+    'When the sauce is bubbling, crack in the eggs gently, cover and cook 6–7 minutes until the whites are set (less for runny yolks, more for firm).',
+    'Garnish with dried mint if using and serve with bread.'
+  ]
 }
 ];
 </script>
@@ -473,7 +584,7 @@ function plural(n, one, many){ return n === 1 ? one : many; }
 function fmtAmount(ing, scale, units){
   if (ing.u === 'range'){
     const a = Math.round(ing.min*scale), b = Math.round(ing.max*scale);
-    return a + '–' + b + ' ' + ing.name;
+    return (a===b ? a : a + '–' + b) + ' ' + ing.name;
   }
   if (ing.q === 0) return ing.name; // garnish / to taste items
   if (units === 'grams'){
@@ -489,6 +600,9 @@ function fmtAmount(ing, scale, units){
     if (ing.u === 'tbsp') return frac(ing.q*scale) + ' tbsp ' + ing.name;
     if (ing.u === 'tsp') return frac(ing.q*scale) + ' tsp ' + ing.name;
     if (ing.u === 'oz') return frac(ing.q*scale) + ' oz ' + ing.name;
+    if (ing.u === 'lb') return frac(ing.q*scale) + ' lb ' + ing.name;
+    if (ing.u === 'can') return frac(ing.q*scale) + ' ' + (ing.q*scale<=1 ? 'can' : 'cans') + ' ' + ing.name;
+    if (ing.u === 'pkg') return frac(ing.q*scale) + ' pkg ' + ing.name;
     if (ing.u === 'ct'){
       const n = Math.round(ing.q*scale);
       const nm = n===1 ? ing.name.replace('eggs','egg') : ing.name;
@@ -504,6 +618,9 @@ function fmtAmount(ing, scale, units){
     if (ing.u === 'tbsp') return frac(ing.q*scale) + ' tbsp ' + ing.name;
     if (ing.u === 'tsp') return frac(ing.q*scale) + ' tsp ' + ing.name;
     if (ing.u === 'oz') return frac(ing.q*scale) + ' oz ' + ing.name;
+    if (ing.u === 'lb') return frac(ing.q*scale) + ' lb ' + ing.name;
+    if (ing.u === 'can') return frac(ing.q*scale) + ' ' + (ing.q*scale<=1 ? 'can' : 'cans') + ' ' + ing.name;
+    if (ing.u === 'pkg') return frac(ing.q*scale) + ' pkg ' + ing.name;
     if (ing.u === 'ct'){
       const n = Math.round(ing.q*scale);
       const nm = n===1 ? ing.name.replace('eggs','egg') : ing.name;
@@ -529,7 +646,7 @@ const footCount = document.getElementById('footCount');
 const overlay = document.getElementById('overlay');
 const sheetInner = document.getElementById('sheetInner');
 
-const CATS = [['all','All'],['cupcakes','Cupcakes'],['cakes','Cakes'],['smoothies','Smoothies']];
+const CATS = [['all','All'],['cupcakes','Cupcakes'],['cakes','Cakes'],['mains','Mains'],['smoothies','Smoothies']];
 function renderChips(){
   chipsEl.innerHTML = CATS.map(([v,label])=>{
     const n = v==='all' ? RECIPES.length : RECIPES.filter(r=>r.cat===v).length;
