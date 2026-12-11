@@ -6,7 +6,6 @@ Live site: https://fjangda7.github.io/fattibakes/
 
 ## Recipes
 
-- Sunnah Superfood Smoothie
 - Easy Red Velvet Cupcakes (Diva's Can Cook)
 - Canada's Best Carrot Cake (Canadian Living)
 - The Best Moist Chocolate Cupcakes (Entertaining with Beth)
@@ -21,7 +20,8 @@ Live site: https://fjangda7.github.io/fattibakes/
 
 ## Features
 
-- Search by recipe name or ingredient, filter by category
+- Search by recipe name or ingredient, filter by meal category
+  (Breakfast, Lunch, Dinner, Dessert, Snacks)
 - Cups / grams toggle (grams by default) using ingredient-specific weights;
   tablespoons and teaspoons stay as spoons
 - Batch scaling that steps by egg count, so scaling never asks for half an egg
