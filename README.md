@@ -1,8 +1,8 @@
-# Fatima's Recipe Book
+# fattibakes
 
 Fatima's saved baking and cooking recipes in one searchable place.
 
-Live site: https://fjangda7.github.io/fatimas-recipes/
+Live site: https://fjangda7.github.io/fattibakes/
 
 ## Recipes
 
