@@ -11,6 +11,9 @@ Live site: https://fjangda7.github.io/fattibakes/
 - Canada's Best Carrot Cake (Canadian Living)
 - The Best Moist Chocolate Cupcakes (Entertaining with Beth)
 - Perfect Vanilla Cupcakes (Natasha's Kitchen)
+- The Best Chili (Moribyan)
+- Lemon Loaf Cake (Moribyan)
+- Shakshuka (Moribyan)
 
 ## Features
 
