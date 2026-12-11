@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fatima's Recipe Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#cdeef7; --sky-deep:#a8dff0; --pink:#ffd6e7; --pink-deep:#ff9ec6;
+  --mint:#d9f2e3; --cream:#fff9f1; --lav:#e9dcff; --lemon:#fff3ad;
+  --ink:#4a3f55; --ink-soft:#7a6a8a; --white:#ffffff;
+  --card:#fffdf8; --line:#f3d9e8;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  background:linear-gradient(180deg, var(--sky) 0%, #e8f7fb 34%, var(--cream) 55%, var(--cream) 100%);
+  color:var(--ink); min-height:100vh;
+}
+a{color:inherit;}
+header.hero{max-width:1060px; margin:0 auto; padding:28px 20px 0; text-align:center;}
+h1{font-size:clamp(30px,5vw,52px); font-weight:800; letter-spacing:-1px; margin:6px 0;}
+.subtitle{color:var(--ink-soft); font-size:15px; max-width:560px; margin:0 auto 18px; line-height:1.6;}
+.hero-scene{max-width:920px; margin:0 auto; border-radius:18px; overflow:hidden;
+  border:3px solid #fff; box-shadow:0 8px 24px rgba(74,63,85,.16);}
+.hero-scene svg{display:block; width:100%; height:auto;}
+.stats{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:18px 0 4px;}
+.stat{background:var(--white); border:2px solid var(--line); border-radius:12px;
+  padding:8px 14px; font-size:13px; font-weight:700; display:flex; gap:7px; align-items:center;}
+.stat svg{width:16px; height:16px;}
+main{max-width:1060px; margin:0 auto; padding:10px 20px 40px;}
+.toolbar{position:sticky; top:0; z-index:20; background:rgba(255,249,241,.94);
+  backdrop-filter:blur(6px); padding:14px 4px 10px; margin-top:14px;}
+.search-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center;}
+.search{flex:1 1 260px; display:flex; align-items:center; gap:8px; background:#fff;
+  border:2px solid var(--ink); border-radius:12px; padding:10px 12px; box-shadow:0 3px 0 var(--ink);}
+.search input{border:0; outline:0; font:inherit; font-size:14px; width:100%; background:transparent; color:var(--ink);}
+.search input::placeholder{color:#b3a6c2;}
+.units{display:flex; border:2px solid var(--ink); border-radius:12px; overflow:hidden; box-shadow:0 3px 0 var(--ink);}
+.units button{font:inherit; font-weight:700; font-size:13px; padding:10px 14px; border:0; cursor:pointer; background:#fff; color:var(--ink);}
+.units button.on{background:var(--pink-deep); color:#fff;}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+.chip{font:inherit; font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px;
+  border:2px solid var(--ink); background:#fff; cursor:pointer; box-shadow:0 2px 0 var(--ink);}
+.chip.on{background:var(--mint); }
+.chip:active{transform:translateY(2px); box-shadow:none;}
+h2.section-title{font-size:20px; margin:26px 0 4px; display:flex; align-items:center; gap:9px;}
+h2.section-title svg{width:22px; height:22px; flex:none;}
+.section-sub{color:var(--ink-soft); font-size:13px; margin-bottom:16px;}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:18px;}
+.card{background:var(--card); border:2px solid var(--ink); border-radius:16px; overflow:hidden;
+  cursor:pointer; box-shadow:0 4px 0 var(--ink); transition:transform .12s ease, box-shadow .12s ease; text-align:left; font:inherit; color:inherit; padding:0;}
+.card:hover{transform:translateY(-3px); box-shadow:0 7px 0 var(--ink);}
+.card .band{height:14px; background-color:#ffeef5; border-bottom:2px solid var(--ink);}
+.card .body{padding:16px 16px 14px;}
+.tag{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.5px; text-transform:uppercase;
+  padding:4px 9px; border-radius:999px; border:2px solid var(--ink); margin-bottom:10px;}
+.tag.cupcakes{background:var(--pink);} .tag.cakes{background:var(--lav);} .tag.smoothies{background:var(--mint);}
+.card h3{font-size:17px; line-height:1.35; margin-bottom:6px;}
+.card .meta{font-size:12.5px; color:var(--ink-soft); line-height:1.6;}
+.card .foot{margin-top:12px; font-size:12.5px; font-weight:700; color:#e7548a;}
+.empty{display:none; text-align:center; padding:40px 10px; color:var(--ink-soft); font-size:14px; line-height:1.7;}
+.empty.show{display:block;}
+/* modal */
+.overlay{position:fixed; inset:0; background:rgba(74,63,85,.45); z-index:50; display:none;
+  align-items:flex-start; justify-content:center; padding:24px 14px; overflow-y:auto;}
+.overlay.open{display:flex;}
+.sheet{background:var(--cream); border:3px solid var(--ink); border-radius:20px; width:100%; max-width:680px;
+  box-shadow:0 10px 0 rgba(74,63,85,.35); overflow:hidden; margin:auto 0;}
+.sheet .band{height:16px; background-color:#ffeef5; border-bottom:2px solid var(--ink);}
+.sheet .inner{padding:20px 22px 24px;}
+.sheet h3{font-size:22px; line-height:1.3; margin:6px 0 4px;}
+.sheet .meta{color:var(--ink-soft); font-size:13px; line-height:1.6; margin-bottom:14px;}
+.sheet .top-row{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+.close-x{font:inherit; font-weight:800; font-size:15px; background:#fff; border:2px solid var(--ink);
+  border-radius:10px; padding:6px 11px; cursor:pointer; box-shadow:0 2px 0 var(--ink); flex:none;}
+.close-x:active{transform:translateY(2px); box-shadow:none;}
+.controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center; background:#fff;
+  border:2px solid var(--line); border-radius:14px; padding:12px; margin-bottom:18px;}
+.stepper{display:flex; align-items:center; gap:10px;}
+.stepper button{font:inherit; font-weight:800; font-size:16px; width:34px; height:34px; border-radius:10px;
+  border:2px solid var(--ink); background:var(--pink); cursor:pointer; box-shadow:0 2px 0 var(--ink);}
+.stepper button:disabled{opacity:.35; cursor:not-allowed; box-shadow:none;}
+.stepper button:active:not(:disabled){transform:translateY(2px); box-shadow:none;}
+.scale-label{font-size:13px; font-weight:700; line-height:1.5;}
+.scale-label small{display:block; font-weight:400; color:var(--ink-soft); font-size:12px;}
+.copy-btn{margin-left:auto; font:inherit; font-weight:700; font-size:13px; padding:10px 14px;
+  border-radius:10px; border:2px solid var(--ink); background:var(--mint); cursor:pointer; box-shadow:0 2px 0 var(--ink);}
+.copy-btn:active{transform:translateY(2px); box-shadow:none;}
+.sheet h4{font-size:14px; text-transform:uppercase; letter-spacing:1px; margin:18px 0 10px; color:#e7548a;}
+.ing{list-style:none;}
+.ing li{padding:7px 0 7px 26px; position:relative; font-size:14px; line-height:1.55; border-bottom:1px dashed #ead9ec;}
+.ing li::before{content:"–"; position:absolute; left:4px; top:7px; color:var(--ink-soft); font-size:14px;}
+.steps{list-style:none; counter-reset:step;}
+.steps li{counter-increment:step; padding:10px 12px 10px 46px; position:relative; font-size:14px;
+  line-height:1.6; border:2px solid transparent; border-radius:12px; margin-bottom:8px; cursor:pointer; background:#fff;}
+.steps li::before{content:counter(step); position:absolute; left:10px; top:10px; width:26px; height:26px;
+  border-radius:50%; background:var(--lav); border:2px solid var(--ink); font-size:13px; font-weight:800;
+  display:flex; align-items:center; justify-content:center;}
+.steps li.active{background:#fff3ad; border-color:var(--ink);}
+.steps li.done{opacity:.55;}
+.steps li.done::before{background:var(--mint); content:"✓";}
+.note{font-size:13px; color:var(--ink-soft); line-height:1.6; background:#fff; border:2px dashed var(--line);
+  border-radius:12px; padding:10px 12px; margin-top:14px;}
+.add-more{max-width:680px; margin:26px auto 0; background:#fff; border:2px solid var(--ink); border-radius:16px;
+  padding:20px 22px; box-shadow:0 4px 0 var(--ink); text-align:center;}
+.add-more h2{font-size:18px; margin-bottom:8px; display:flex; gap:9px; align-items:center; justify-content:center;}
+.add-more h2 svg{width:22px; height:22px;}
+.add-more p{font-size:14px; line-height:1.7; color:var(--ink-soft);}
+footer{text-align:center; color:var(--ink-soft); font-size:12px; padding:26px 16px 34px; line-height:1.7;}
+@media (max-width:600px){
+  .copy-btn{margin-left:0; width:100%;}
+  .sheet .inner{padding:16px;}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>Fatima's Recipe Book</h1>
+  <p class="subtitle">Saved baking and cooking recipes, searchable by name or ingredient.</p>
+  <div class="hero-scene" role="img" aria-label="A pastel baking scene with a mini oven, macarons, a stand mixer, a mixing bowl, a flour jar, a cookie jar and a lemon slice sun">
+  <svg viewBox="0 0 920 250" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="920" height="250" fill="#cdeef7"/>
+    <circle cx="80" cy="42" r="26" fill="#fff3ad" stroke="#4a3f55" stroke-width="2.5"/>
+    <g stroke="#f2c94c" stroke-width="2">
+      <line x1="80" y1="22" x2="80" y2="62"/><line x1="60" y1="42" x2="100" y2="42"/>
+      <line x1="66" y1="28" x2="94" y2="56"/><line x1="94" y1="28" x2="66" y2="56"/>
+    </g>
+    <circle cx="80" cy="42" r="12" fill="#fffbe0"/>
+    <!-- clouds -->
+    <g fill="#ffffff" opacity="0.9">
+      <ellipse cx="250" cy="48" rx="34" ry="14"/><ellipse cx="278" cy="40" rx="26" ry="12"/>
+      <ellipse cx="660" cy="36" rx="30" ry="12"/><ellipse cx="684" cy="28" rx="22" ry="10"/>
+    </g>
+    <!-- floating macarons -->
+    <g>
+      <ellipse cx="180" cy="66" rx="20" ry="11" fill="#ffb3d1" stroke="#4a3f55" stroke-width="2"/>
+      <rect x="160" y="63" width="40" height="7" rx="3.5" fill="#fff" stroke="#4a3f55" stroke-width="1.6"/>
+      <ellipse cx="180" cy="76" rx="20" ry="8" fill="#ff8fbF" stroke="#4a3f55" stroke-width="2"/>
+      <ellipse cx="470" cy="46" rx="17" ry="9" fill="#b5e48c" stroke="#4a3f55" stroke-width="2"/>
+      <rect x="453" y="44" width="34" height="6" rx="3" fill="#fff" stroke="#4a3f55" stroke-width="1.5"/>
+      <ellipse cx="470" cy="54" rx="17" ry="7" fill="#95d5b2" stroke="#4a3f55" stroke-width="2"/>
+      <ellipse cx="790" cy="70" rx="19" ry="10" fill="#cdb4f6" stroke="#4a3f55" stroke-width="2"/>
+      <rect x="771" y="67" width="38" height="7" rx="3.5" fill="#fff" stroke="#4a3f55" stroke-width="1.6"/>
+      <ellipse cx="790" cy="79" rx="19" ry="8" fill="#b79ced" stroke="#4a3f55" stroke-width="2"/>
+    </g>
+    <!-- ground -->
+    <rect x="0" y="196" width="920" height="54" fill="#ffd6e7"/>
+    <line x1="0" y1="196" x2="920" y2="196" stroke="#4a3f55" stroke-width="2.5"/>
+    <!-- flour jar -->
+    <g>
+      <rect x="120" y="128" width="66" height="68" rx="12" fill="#fffdf8" stroke="#4a3f55" stroke-width="2.5"/>
+      <rect x="132" y="116" width="42" height="16" rx="6" fill="#ffd166" stroke="#4a3f55" stroke-width="2.5"/>
+      <text x="153" y="188" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#4a3f55">FLOUR</text>
+    </g>
+    <!-- cookie jar -->
+    <g>
+      <rect x="215" y="136" width="60" height="60" rx="12" fill="#eaf6ff" stroke="#4a3f55" stroke-width="2.5"/>
+      <rect x="226" y="124" width="38" height="15" rx="6" fill="#ff9ec6" stroke="#4a3f55" stroke-width="2.5"/>
+      <circle cx="238" cy="158" r="12" fill="#e8b06a" stroke="#4a3f55" stroke-width="2"/>
+      <circle cx="262" cy="172" r="12" fill="#e8b06a" stroke="#4a3f55" stroke-width="2"/>
+      <circle cx="235" cy="156" r="1.6" fill="#6b4226"/><circle cx="241" cy="161" r="1.6" fill="#6b4226"/>
+      <circle cx="260" cy="170" r="1.6" fill="#6b4226"/><circle cx="265" cy="175" r="1.6" fill="#6b4226"/>
+    </g>
+    <!-- mini oven with cupcakes -->
+    <g>
+      <rect x="330" y="96" width="150" height="100" rx="14" fill="#ff9ec6" stroke="#4a3f55" stroke-width="3"/>
+      <rect x="348" y="112" width="114" height="52" rx="8" fill="#fff9f1" stroke="#4a3f55" stroke-width="2.5"/>
+      <g>
+        <path d="M366 158v-12h20v12l-2 6h-16l-2-6Z" fill="#ffd166" stroke="#4a3f55" stroke-width="1.8"/>
+        <circle cx="376" cy="142" r="7" fill="#ff8fbf" stroke="#4a3f55" stroke-width="1.5"/>
+        <circle cx="376" cy="136" r="3" fill="#e7548a"/>
+        <path d="M402 158v-12h20v12l-2 6h-16l-2-6Z" fill="#b5e48c" stroke="#4a3f55" stroke-width="1.8"/>
+        <circle cx="412" cy="142" r="7" fill="#fff" stroke="#4a3f55" stroke-width="1.5"/>
+        <circle cx="412" cy="136" r="3" fill="#ff6b9d"/>
+        <path d="M434 158v-12h20v12l-2 6h-16l-2-6Z" fill="#ffd166" stroke="#4a3f55" stroke-width="1.8"/>
+        <circle cx="444" cy="142" r="7" fill="#cdb4f6" stroke="#4a3f55" stroke-width="1.5"/>
+        <circle cx="444" cy="136" r="3" fill="#7c5cbf"/>
+      </g>
+      <circle cx="356" cy="180" r="6" fill="#fff" stroke="#4a3f55" stroke-width="2"/>
+      <circle cx="380" cy="180" r="6" fill="#fff" stroke="#4a3f55" stroke-width="2"/>
+      <rect x="404" y="176" width="58" height="8" rx="4" fill="#fff" stroke="#4a3f55" stroke-width="2"/>
+    </g>
+    <!-- oven mitt -->
+    <g>
+      <path d="M540 108c-4-14 4-26 16-26 10 0 15 8 15 18l3 26c1 12-4 22-15 22-12 0-19-9-19-20v-20Z" fill="#ff8fbf" stroke="#4a3f55" stroke-width="2.5"/>
+      <path d="M543 128h28" stroke="#4a3f55" stroke-width="2"/>
+    </g>
+    <!-- piping bag -->
+    <g>
+      <path d="M600 96l26 52-14 4-20-48 8-8Z" fill="#fff" stroke="#4a3f55" stroke-width="2.5"/>
+      <path d="M596 148l-6 14h10l4-12" fill="#ffd166" stroke="#4a3f55" stroke-width="2"/>
+      <path d="M604 108l12 4M608 120l12 4" stroke="#ff9ec6" stroke-width="2.5"/>
+    </g>
+    <!-- mixing bowl with whisk -->
+    <g>
+      <path d="M640 168a34 30 0 0 0 68 0l-6-4H646l-6 4Z" fill="#8ecae6" stroke="#4a3f55" stroke-width="2.5"/>
+      <rect x="636" y="162" width="76" height="8" rx="4" fill="#fff" stroke="#4a3f55" stroke-width="2"/>
+      <line x1="700" y1="150" x2="724" y2="118" stroke="#4a3f55" stroke-width="3"/>
+      <ellipse cx="727" cy="112" rx="5" ry="12" fill="none" stroke="#4a3f55" stroke-width="2.5" transform="rotate(24 727 112)"/>
+    </g>
+    <!-- eggs -->
+    <g>
+      <ellipse cx="762" cy="186" rx="13" ry="16" fill="#fffdf8" stroke="#4a3f55" stroke-width="2"/>
+      <ellipse cx="786" cy="188" rx="12" ry="14" fill="#fff3e0" stroke="#4a3f55" stroke-width="2"/>
+    </g>
+    <!-- stand mixer -->
+    <g>
+      <rect x="820" y="120" width="64" height="76" rx="10" fill="#ff9ec6" stroke="#4a3f55" stroke-width="2.5"/>
+      <rect x="820" y="120" width="64" height="26" rx="10" fill="#ff6b9d" stroke="#4a3f55" stroke-width="2.5"/>
+      <rect x="832" y="150" width="10" height="26" fill="#cdb4f6" stroke="#4a3f55" stroke-width="2"/>
+      <path d="M824 176a22 20 0 0 0 44 0l-4-3h-36l-4 3Z" fill="#fff" stroke="#4a3f55" stroke-width="2"/>
+      <circle cx="852" cy="133" r="4" fill="#fff" stroke="#4a3f55" stroke-width="1.8"/>
+    </g>
+  </svg>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+<main>
+  <div class="toolbar">
+    <div class="search-row">
+      <label class="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search recipes or ingredients… try “mango” or “cocoa”" aria-label="Search recipes">
+      </label>
+      <div class="units" role="group" aria-label="Units">
+        <button id="gramsBtn" class="on" type="button">grams</button>
+        <button id="cupsBtn" type="button">cups</button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <h2 class="section-title">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M4 10h16M7 10c0 6 2 10 5 10s5-4 5-10" stroke="#4a3f55" stroke-width="2" stroke-linecap="round"/><path d="M9 4l1.5 3M13 3l1 3.5" stroke="#e7548a" stroke-width="2" stroke-linecap="round"/></svg>
+    Recipes
+  </h2>
+  <p class="section-sub">Tap a recipe to open it. Tap a step while you bake to keep your place.</p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">No recipes found. Try a different search.</p>
+
+  <section class="add-more">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V10l7-6 7 6v11" stroke="#4a3f55" stroke-width="2" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="#e7548a" stroke-width="2" stroke-linejoin="round"/></svg>
+      Add another recipe
+    </h2>
+    <p>More recipes are saved in Notes, in Claude, and on handwritten cards. Send the next one over — a photo, a paste, or a voice note — and it can be added here with the same cups-to-grams conversion and egg-safe scaling.</p>
+  </section>
+</main>
+<footer>
+  Fatima's Recipe Book<br>
+  <span id="footCount"></span>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="band"></div>
+    <div class="inner" id="sheetInner"></div>
+  </div>
+</div>
+<script>
+/* Ingredient: {q, u, name, g?, pg?, dens?, note?}
+   u: cup | tbsp | tsp | ct | oz | g | ml | range(min/max)
+   g  = grams per cup (for cup -> grams conversion)
+   pg = grams already printed in the recipe for that amount (preferred in grams mode)
+   dens = g per ml for ml measures */
+const RECIPES = [
+{
+  id:'smoothie', name:'Sunnah Superfood Smoothie', cat:'smoothies', catLabel:'Smoothie',
+  source:"R. Lalarukh's Super-Filling Sunnah Superfood Smoothie · Ramadan Toolkit",
+  servings:1, servesLabel:'smoothie', eggs:0, step:0.5, min:0.5, max:3,
+  blurb:'Thick, filling and gently sweet — the one for suhoor.',
+  ingredients:[
+    {q:0.75, u:'cup', name:'Greek yogurt', g:245},
+    {q:1, u:'cup', name:'milk', g:245, note:'more or less to taste'},
+    {q:1, u:'cup', name:'frozen mango (or any frozen fruit)', g:150},
+    {q:1, u:'tbsp', name:'honey'},
+    {q:1.5, u:'tbsp', name:'chia seeds'},
+    {min:5, max:7, u:'range', name:'black seeds'}
+  ],
+  steps:['Blend everything together until thick and smooth.'],
+  note:'Increase or decrease the milk based on your preferred consistency.'
+},
+{
+  id:'redvelvet', name:'Easy Red Velvet Cupcakes', cat:'cupcakes', catLabel:'Cupcakes',
+  source:"Diva's Can Cook",
+  servings:12, servesLabel:'cupcakes', eggs:1, step:1, min:1, max:3,
+  blurb:'Soft, cocoa-kissed crumb under a cloud of cream cheese frosting.',
+  ingredients:[
+    {q:1, u:'cup', name:'sugar', g:200},
+    {q:0.375, u:'cup', name:'vegetable oil', g:218},
+    {q:1, u:'ct', name:'egg, room temperature'},
+    {q:0.5, u:'cup', name:'buttermilk, room temperature', g:245},
+    {q:1, u:'tsp', name:'vanilla extract'},
+    {q:0.5, u:'oz', name:'red food coloring'},
+    {q:0.25, u:'cup', name:'hot water', g:240},
+    {q:0.5, u:'tsp', name:'white distilled vinegar'},
+    {q:1, u:'cup', name:'all-purpose flour', g:120},
+    {q:0.5, u:'tsp', name:'baking soda'},
+    {q:0.5, u:'tsp', name:'baking powder'},
+    {q:0.5, u:'tsp', name:'salt'},
+    {q:1, u:'tbsp', name:'unsweetened cocoa powder'}
+  ],
+  frostingLabel:'Frosting',
+  frostingServings:12,
+  frosting:[
+    {q:4, u:'oz', name:'cream cheese, room temperature', note:'½ of an 8 oz block'},
+    {q:2, u:'tbsp', name:'butter, softened at room temperature (do not melt)'},
+    {q:1, u:'cup', name:'powdered sugar', g:120}
+  ],
+  steps:[
+    'Preheat oven to 325°F.',
+    'In a large bowl, mix together sugar and oil until well combined.',
+    'Beat in the egg until the mixture is uniform in color.',
+    'Add in buttermilk, vanilla extract and food coloring. Mix until well combined.',
+    'Mix in hot water and distilled vinegar.',
+    'Add flour.',
+    'Mix together baking soda, baking powder and salt, and add to the bowl.',
+    'Add in cocoa powder.',
+    'Mix to combine all ingredients.',
+    'Line a muffin pan with cupcake liners.',
+    'Pour 1/4 cup of batter into each liner.',
+    'Bake 18–20 minutes or until tops are spongy to the touch. Do not overcook.',
+    'Remove from oven and let cupcakes sit in the pan for 5 minutes.',
+    'Place cupcakes on a cooling rack to finish cooling.',
+    'Make the frosting by creaming together cream cheese and butter. Slowly add in powdered sugar and beat until creamy.'
+  ]
+},
+{
+  id:'carrot', name:"Canada's Best Carrot Cake", cat:'cakes', catLabel:'Cake',
+  source:'Canadian Living',
+  servings:18, servesLabel:'servings', eggs:3, step:1/3, min:1/3, max:3,
+  blurb:'Warmly spiced, impossibly moist, with pineapple and pecans in every bite.',
+  ingredients:[
+    {q:2, u:'cup', name:'all-purpose flour', g:120},
+    {q:2, u:'tsp', name:'baking powder'},
+    {q:2, u:'tsp', name:'cinnamon'},
+    {q:1, u:'tsp', name:'baking soda'},
+    {q:0.75, u:'tsp', name:'salt'},
+    {q:0.5, u:'tsp', name:'nutmeg'},
+    {q:0.75, u:'cup', name:'granulated sugar', g:200},
+    {q:0.75, u:'cup', name:'packed brown sugar', g:220},
+    {q:3, u:'ct', name:'eggs'},
+    {q:0.75, u:'cup', name:'vegetable oil', g:218},
+    {q:1, u:'tsp', name:'vanilla'},
+    {q:2, u:'cup', name:'grated carrots', g:110},
+    {q:1, u:'cup', name:'drained crushed canned pineapple', g:225},
+    {q:0.5, u:'cup', name:'chopped pecans', g:100}
+  ],
+  frostingLabel:'Icing',
+  frostingServings:18,
+  frosting:[
+    {q:8, u:'oz', name:'cream cheese, softened', note:'1 package (250 g)'},
+    {q:0.25, u:'cup', name:'butter, softened', g:227},
+    {q:0.5, u:'tsp', name:'vanilla'},
+    {q:1, u:'cup', name:'icing sugar', g:120}
+  ],
+  steps:[
+    'Grease and flour a 13 x 9-inch (3.5 L) metal cake pan; set aside.',
+    'In a large bowl, whisk together flour, baking powder, cinnamon, baking soda, salt and nutmeg.',
+    'In a separate bowl, beat together granulated and brown sugars, eggs, oil and vanilla until smooth; pour over flour mixture and stir just until moistened.',
+    'Stir in carrots, pineapple and pecans. Spread in prepared pan.',
+    'Bake in centre of a 350°F (180°C) oven for 40 minutes or until a cake tester inserted in the centre comes out clean.',
+    'Let cool in pan on rack.',
+    'Icing: In a bowl, beat cream cheese with butter until smooth. Beat in vanilla. Beat in icing sugar, one-third at a time, until smooth. Spread over top of cake.'
+  ],
+  note:'Make-ahead: cover with plastic wrap and store at room temperature for up to 2 days. Or wrap with heavy-duty foil and freeze for up to 2 weeks; let thaw before continuing. Icing make-ahead: cover loosely and refrigerate for up to 1 day.'
+},
+{
+  id:'chocolate', name:'The Best Moist Chocolate Cupcakes', cat:'cupcakes', catLabel:'Cupcakes',
+  source:'Entertaining with Beth',
+  servings:12, servesLabel:'cupcakes', eggs:2, step:0.5, min:0.5, max:3,
+  blurb:'Dark, damp crumb and a whipped chocolate cream cheese frosting. The crowd-pleaser.',
+  ingredients:[
+    {q:2, u:'tbsp', name:'dark chocolate chips', pg:30},
+    {q:0.5, u:'cup', name:'unsweetened cocoa powder', g:100, pg:50},
+    {q:0.5, u:'cup', name:'hot water', g:240, pg:120, dens:1},
+    {q:1, u:'cup', name:'sugar', g:200, pg:200},
+    {q:0.5, u:'cup', name:'vegetable oil', g:218, pg:120, dens:0.92},
+    {q:2, u:'ct', name:'eggs'},
+    {q:1.5, u:'tsp', name:'vanilla', pg:7.5, dens:1},
+    {q:2/3, u:'cup', name:'flour', g:120, pg:80},
+    {q:0.75, u:'tsp', name:'salt'},
+    {q:0.5, u:'tsp', name:'baking soda', pg:2.5, dens:1}
+  ],
+  frostingLabel:'Chocolate Cream Cheese Frosting',
+  frostingServings:12,
+  frosting:[
+    {q:16, u:'oz', name:'whipped cream cheese', pg:450},
+    {q:4, u:'tbsp', name:'unsweetened cocoa powder', pg:25},
+    {q:1.5, u:'cup', name:'powdered sugar', g:120, pg:170},
+    {q:0.75, u:'cup', name:'heavy cream', g:240, pg:177, dens:1},
+    {q:1, u:'tsp', name:'vanilla', pg:5, dens:1},
+    {q:0, u:'ct', name:'dark chocolate curls, for garnish', note:'shaved with a potato peeler'}
+  ],
+  steps:[
+    'Preheat oven to 350°F (175°C). Line a 12-well muffin tin with cupcake papers.',
+    'In a large heat-safe bowl, add the chocolate chips and the cocoa powder. Pour the hot water over the top to combine.',
+    'Add the sugar and oil, whisk to combine.',
+    'Add the eggs and whisk until smooth. Add the vanilla. Set aside.',
+    'In a smaller bowl, sift together the flour, salt and baking soda.',
+    'Add the dry ingredients to the chocolate mixture, in thirds, stirring gently with a wire whisk until combined.',
+    'Fill the cupcake wells ¾ of the way full.',
+    'Bake 17 minutes or until a toothpick comes out clean.',
+    'Allow cupcakes to cool completely before frosting.',
+    'To make the frosting, combine cream cheese, cocoa powder and powdered sugar in a bowl and beat with an electric mixer until combined.',
+    'Add heavy cream and vanilla and beat until smooth and creamy.',
+    'Fit a pastry bag with your favourite star tip, pipe frosting, and garnish with chocolate curls made with a potato peeler and a dark chocolate bar.'
+  ]
+},
+{
+  id:'vanilla', name:'Perfect Vanilla Cupcakes', cat:'cupcakes', catLabel:'Cupcakes',
+  source:"Natasha's Kitchen",
+  servings:18, servesLabel:'cupcakes', eggs:3, step:1/3, min:1/3, max:3,
+  blurb:'Fluffy, buttery, vanilla-forward — the blank canvas for any topping.',
+  ingredients:[
+    {q:1.88, u:'cup', name:'all-purpose flour', g:120},
+    {q:1.88, u:'tsp', name:'baking powder'},
+    {q:0.75, u:'tsp', name:'salt'},
+    {q:0.75, u:'cup', name:'unsalted butter, softened', g:227},
+    {q:1.13, u:'cup', name:'sugar', g:200},
+    {q:3, u:'ct', name:'large eggs, room temperature'},
+    {q:2, u:'tsp', name:'pure vanilla extract', note:'plus 1 tsp for the frosting'},
+    {q:0.75, u:'cup', name:'buttermilk, or plain kefir, room temperature', g:245}
+  ],
+  frostingLabel:'Frosting (whipped cream cheese)',
+  frostingServings:18,
+  frosting:[
+    {q:6, u:'oz', name:'cream cheese, at room temperature'},
+    {q:1.5, u:'cup', name:'powdered sugar (confectioners sugar)', g:120},
+    {q:1.13, u:'cup', name:'heavy whipping cream, keep chilled until ready to use', g:240},
+    {q:0.75, u:'tsp', name:'vanilla extract'}
+  ],
+  steps:[
+    'Preheat the oven to 350°F and line a cupcake/muffin pan with cupcake liners.',
+    'In a medium bowl, whisk together flour, baking powder and salt. Set flour mix aside.',
+    'In the bowl of an electric mixer, beat butter and sugar on medium-high speed 5 minutes until thick and fluffy, scraping down the bowl as needed.',
+    'Add eggs one at a time, beating well with each addition, then scrape down the bowl. Add 2 tsp vanilla and beat to combine.',
+    'Reduce mixer speed to medium and add the flour mixture in thirds alternating with the buttermilk, mixing to incorporate with each addition. Scrape down the bowl as needed and beat until just combined and smooth.',
+    'Divide the batter evenly into a lined muffin or cupcake pan, filling 2/3 full.',
+    'Bake for 20–23 minutes at 350°F, or until a toothpick inserted in the centre comes out clean.',
+    'Let them cool in the pan for 5 minutes, then transfer to a wire rack and cool to room temperature before frosting.',
+    'In a large mixing bowl with an electric hand mixer, whip the cold heavy cream on high speed (1–2 minutes) until thick, fluffy and spreadable.',
+    'In a second mixing bowl (using the same electric mixer — no need to wash it), beat cream cheese and powdered sugar. Start on low speed to incorporate, then beat on high speed for 2 minutes until creamy and whipped, then beat in 1 tsp vanilla extract.',
+    'Use a spatula to gently fold the whipped cream into the cream cheese mix until well blended.',
+    'Pipe onto cooled cupcakes or cover and refrigerate until ready to use.'
+  ],
+  note:'Optional: fold in 1½ cups of chopped strawberries (for 18 cupcakes) with the batter.'
+}
+];
+</script>
+<script>
+const FRACS = [[0,''],[1/8,'⅛'],[1/4,'¼'],[1/3,'⅓'],[3/8,'⅜'],[1/2,'½'],[5/8,'⅝'],[2/3,'⅔'],[3/4,'¾'],[7/8,'⅞']];
+function frac(x){
+  if (x <= 0) return '0';
+  const whole = Math.floor(x + 1e-9);
+  const rem = x - whole;
+  let best = FRACS[0], bd = 99;
+  for (const f of FRACS){ const d = Math.abs(f[0]-rem); if (d < bd){ bd = d; best = f; } }
+  if (best[0] === 0) return String(whole);
+  if (best[0] === 1) return String(whole + 1);
+  return (whole ? whole : '') + best[1];
+}
+function roundGrams(g){
+  if (g >= 200) return Math.round(g/5)*5;
+  if (g >= 50) return Math.round(g);
+  return Math.round(g*2)/2;
+}
+function plural(n, one, many){ return n === 1 ? one : many; }
+function fmtAmount(ing, scale, units){
+  if (ing.u === 'range'){
+    const a = Math.round(ing.min*scale), b = Math.round(ing.max*scale);
+    return a + '–' + b + ' ' + ing.name;
+  }
+  if (ing.q === 0) return ing.name; // garnish / to taste items
+  if (units === 'grams'){
+    if (ing.u === 'cup'){
+      const g = roundGrams((ing.pg !== undefined ? ing.pg : ing.q*ing.g) * scale);
+      return g + ' g ' + ing.name;
+    }
+    if (ing.u === 'g') return roundGrams(ing.q*scale) + ' g ' + ing.name;
+    if (ing.u === 'ml'){
+      const g = roundGrams(ing.q*(ing.dens ?? 1)*scale);
+      return g + ' g ' + ing.name;
+    }
+    if (ing.u === 'tbsp') return frac(ing.q*scale) + ' tbsp ' + ing.name;
+    if (ing.u === 'tsp') return frac(ing.q*scale) + ' tsp ' + ing.name;
+    if (ing.u === 'oz') return frac(ing.q*scale) + ' oz ' + ing.name;
+    if (ing.u === 'ct'){
+      const n = Math.round(ing.q*scale);
+      const nm = n===1 ? ing.name.replace('eggs','egg') : ing.name;
+      return n + ' ' + nm;
+    }
+  } else {
+    if (ing.u === 'cup'){
+      const q = ing.q*scale;
+      return frac(q) + ' ' + plural(q, 'cup', 'cups') + ' ' + ing.name;
+    }
+    if (ing.u === 'g') return roundGrams(ing.q*scale) + ' g ' + ing.name;
+    if (ing.u === 'ml') return Math.round(ing.q*scale) + ' ml ' + ing.name;
+    if (ing.u === 'tbsp') return frac(ing.q*scale) + ' tbsp ' + ing.name;
+    if (ing.u === 'tsp') return frac(ing.q*scale) + ' tsp ' + ing.name;
+    if (ing.u === 'oz') return frac(ing.q*scale) + ' oz ' + ing.name;
+    if (ing.u === 'ct'){
+      const n = Math.round(ing.q*scale);
+      const nm = n===1 ? ing.name.replace('eggs','egg') : ing.name;
+      return n + ' ' + nm;
+    }
+  }
+  return ing.name;
+}
+function fmtNote(ing){ return ing.note ? ' — ' + ing.note : ''; }
+
+let units = 'grams';
+let cat = 'all';
+let query = '';
+let scales = {};   // recipe id -> scale
+let activeStep = {}; // recipe id -> active step index (-1 = none)
+RECIPES.forEach(r => { scales[r.id] = 1; activeStep[r.id] = -1; });
+
+const grid = document.getElementById('grid');
+const empty = document.getElementById('empty');
+const chipsEl = document.getElementById('chips');
+const statsEl = document.getElementById('stats');
+const footCount = document.getElementById('footCount');
+const overlay = document.getElementById('overlay');
+const sheetInner = document.getElementById('sheetInner');
+
+const CATS = [['all','All'],['cupcakes','Cupcakes'],['cakes','Cakes'],['smoothies','Smoothies']];
+function renderChips(){
+  chipsEl.innerHTML = CATS.map(([v,label])=>{
+    const n = v==='all' ? RECIPES.length : RECIPES.filter(r=>r.cat===v).length;
+    return `<button class="chip${cat===v?' on':''}" data-cat="${v}" type="button">${label} · ${n}</button>`;
+  }).join('');
+  chipsEl.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ cat=b.dataset.cat; renderChips(); renderGrid(); }));
+}
+function matches(r){
+  if (cat!=='all' && r.cat!==cat) return false;
+  if (!query) return true;
+  const q = query.toLowerCase();
+  const hay = (r.name+' '+r.source+' '+r.blurb+' '+
+    r.ingredients.map(i=>i.name).join(' ')+' '+
+    (r.frosting||[]).map(i=>i.name).join(' ')).toLowerCase();
+  return q.split(/\s+/).every(w=>hay.includes(w));
+}
+function renderGrid(){
+  const list = RECIPES.filter(matches);
+  empty.classList.toggle('show', list.length===0);
+  grid.innerHTML = list.map(r=>{
+    const s = scales[r.id];
+    const makes = Math.round(r.servings*s);
+    return `<button class="card" data-id="${r.id}" type="button">
+      <div class="band"></div>
+      <div class="body">
+        <span class="tag ${r.cat}">${r.catLabel}</span>
+        <h3>${r.name}</h3>
+        <p class="meta">${r.source}<br>Makes ${makes} ${r.servesLabel} · ${r.eggs? Math.round(r.eggs*s) + ' egg' + (Math.round(r.eggs*s)===1?'':'s') : 'no eggs'}</p>
+        <p class="foot">Open recipe →</p>
+      </div>
+    </button>`;
+  }).join('');
+  grid.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>openRecipe(c.dataset.id)));
+}
+function renderStats(){
+  const cups = RECIPES.filter(r=>r.cat==='cupcakes').length;
+  const cupcakeSvg = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3c-2 2.5-5 3.5-5 6.5a5 5 0 0 0 10 0C17 6.5 14 5.5 12 3Z" fill="#ff9ec6" stroke="#4a3f55" stroke-width="1.6"/><path d="M8 13h8l-1 6a2 2 0 0 1-2 1.6h-2A2 2 0 0 1 9 19l-1-6Z" fill="#ffd166" stroke="#4a3f55" stroke-width="1.6"/></svg>';
+  statsEl.innerHTML =
+    '<span class="stat">' + RECIPES.length + ' recipes</span>' +
+    '<span class="stat">' + cupcakeSvg + ' ' + cups + ' cupcake recipes</span>';
+  footCount.textContent = RECIPES.length + ' recipes \u00B7 more coming as Fatima sends them';
+}
+function ingListHTML(list, scale){
+  return '<ul class="ing">' + list.map(i=>`<li>${fmtAmount(i, scale, units)}${fmtNote(i)}</li>`).join('') + '</ul>';
+}
+function vanillaNote(scale){
+  const amt = units==='grams'
+    ? roundGrams(1.5*150*scale) + ' g'
+    : frac(1.5*scale) + ' ' + plural(1.5*scale,'cup','cups');
+  return 'Optional: fold in ' + amt + ' of chopped strawberries (for ' + Math.round(18*scale) + ' cupcakes) with the batter.';
+}
+function openRecipe(id){
+  const r = RECIPES.find(x=>x.id===id);
+  const s = scales[id];
+  const makes = Math.round(r.servings*s);
+  const eggs = r.eggs ? Math.round(r.eggs*s) : 0;
+  const scaleLabel = frac(s) + '×';
+  const frostLabel = r.frostingLabel
+    ? r.frostingLabel + (r.frostingServings ? ' (for ' + Math.round(r.frostingServings*s) + ')' : '')
+    : '';
+  const note = r.note ? (r.id==='vanilla' ? vanillaNote(s) : r.note) : '';
+  sheetInner.innerHTML = `
+    <div class="top-row">
+      <span class="tag ${r.cat}">${r.catLabel}</span>
+      <button class="close-x" id="closeBtn" type="button">✕ Close</button>
+    </div>
+    <h3>${r.name}</h3>
+    <p class="meta">${r.source}<br>${r.blurb}</p>
+    <div class="controls">
+      <div class="stepper">
+        <button id="minusBtn" type="button" ${s<=r.min+1e-9?'disabled':''} aria-label="Smaller batch">−</button>
+        <span class="scale-label">${scaleLabel} batch<small>makes ${makes} ${r.servesLabel}${r.eggs? ' · ' + eggs + ' egg' + (eggs===1?'':'s') : ''}</small></span>
+        <button id="plusBtn" type="button" ${s>=r.max-1e-9?'disabled':''} aria-label="Bigger batch">+</button>
+      </div>
+      <button class="copy-btn" id="copyBtn" type="button">⧉ Copy ingredients</button>
+    </div>
+    <h4>Ingredients</h4>
+    ${ingListHTML(r.ingredients, s)}
+    ${r.frosting ? `<h4>${frostLabel}</h4>${ingListHTML(r.frosting, s)}` : ''}
+    <h4>Steps <span style="text-transform:none; letter-spacing:0; color:var(--ink-soft); font-weight:400;">— tap one to keep your place</span></h4>
+    <ol class="steps" id="stepsList">
+      ${r.steps.map((st,i)=>{
+        const cls = i===activeStep[id] ? 'active' : (activeStep[id]>=0 && i<activeStep[id] ? 'done' : '');
+        return `<li class="${cls}" data-i="${i}">${st}</li>`;
+      }).join('')}
+    </ol>
+    ${note ? `<p class="note">${note}</p>` : ''}
+    <p class="note" style="border-style:solid;">Tip: amounts are shown in ${units==='grams'?'grams':'cups'} — switch any time with the toggle at the top. Scaling never asks for half an egg.</p>`;
+  overlay.classList.add('open');
+  document.getElementById('closeBtn').addEventListener('click', closeRecipe);
+  document.getElementById('minusBtn').addEventListener('click', ()=>{ scales[id]=Math.max(r.min, +(s-r.step).toFixed(4)); openRecipe(id); });
+  document.getElementById('plusBtn').addEventListener('click', ()=>{ scales[id]=Math.min(r.max, +(s+r.step).toFixed(4)); openRecipe(id); });
+  document.getElementById('copyBtn').addEventListener('click', ev=>copyIngredients(r, ev.target));
+  document.querySelectorAll('#stepsList li').forEach(li=>li.addEventListener('click', ()=>{
+    const i = +li.dataset.i;
+    activeStep[id] = (activeStep[id]===i) ? -1 : i;
+    openRecipe(id);
+  }));
+}
+function closeRecipe(){ overlay.classList.remove('open'); }
+overlay.addEventListener('click', e=>{ if (e.target===overlay) closeRecipe(); });
+document.addEventListener('keydown', e=>{ if (e.key==='Escape') closeRecipe(); });
+function copyIngredients(r, btn){
+  const s = scales[r.id];
+  const makes = Math.round(r.servings*s);
+  const lines = [r.name + ' — makes ' + makes + ' ' + r.servesLabel, ''];
+  lines.push('Ingredients:');
+  r.ingredients.forEach(i=>lines.push('• ' + fmtAmount(i, s, units) + fmtNote(i)));
+  if (r.frosting){
+    lines.push('');
+    lines.push((r.frostingLabel||'Frosting') + (r.frostingServings ? ' (for ' + Math.round(r.frostingServings*s) + ')' : '') + ':');
+    r.frosting.forEach(i=>lines.push('• ' + fmtAmount(i, s, units) + fmtNote(i)));
+  }
+  const text = lines.join('\n');
+  const done = ()=>{ btn.textContent = '✓ Copied'; setTimeout(()=>{ btn.textContent = '⧉ Copy ingredients'; }, 1800); };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea');
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch(e){}
+  document.body.removeChild(ta);
+}
+document.getElementById('searchInput').addEventListener('input', e=>{ query = e.target.value.trim(); renderGrid(); });
+document.getElementById('gramsBtn').addEventListener('click', ()=>setUnits('grams'));
+document.getElementById('cupsBtn').addEventListener('click', ()=>setUnits('cups'));
+function setUnits(u){
+  units = u;
+  document.getElementById('gramsBtn').classList.toggle('on', u==='grams');
+  document.getElementById('cupsBtn').classList.toggle('on', u==='cups');
+  renderGrid();
+}
+renderChips(); renderGrid(); renderStats();
+</script>
+</body>
+</html>
