@@ -58,7 +58,7 @@ h2.section-title svg{width:22px; height:22px; flex:none;}
 .card .body{padding:16px 16px 14px;}
 .tag{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.5px; text-transform:uppercase;
   padding:4px 9px; border-radius:999px; border:2px solid var(--ink); margin-bottom:10px;}
-.tag.cupcakes{background:var(--pink);} .tag.cakes{background:var(--lav);} .tag.smoothies{background:var(--mint);} .tag.mains{background:var(--lemon);} .tag.cookies{background:var(--sky);}
+.tag.breakfast{background:var(--lemon);} .tag.lunch{background:var(--mint);} .tag.dinner{background:var(--sky);} .tag.dessert{background:var(--pink);} .tag.snacks{background:var(--lav);}
 .card h3{font-size:17px; line-height:1.35; margin-bottom:6px;}
 .card .meta{font-size:12.5px; color:var(--ink-soft); line-height:1.6;}
 .card .foot{margin-top:12px; font-size:12.5px; font-weight:700; color:#e7548a;}
@@ -224,7 +224,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12px; padding:26px 16
     <div class="search-row">
       <label class="search">
         <span aria-hidden="true">⌕</span>
-        <input id="searchInput" type="search" placeholder="Search recipes or ingredients… try “mango” or “cocoa”" aria-label="Search recipes">
+        <input id="searchInput" type="search" placeholder="Search recipes or ingredients… try “cocoa” or “dates”" aria-label="Search recipes">
       </label>
       <div class="units" role="group" aria-label="Units">
         <button id="gramsBtn" class="on" type="button">grams</button>
@@ -269,23 +269,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12px; padding:26px 16
    dens = g per ml for ml measures */
 const RECIPES = [
 {
-  id:'smoothie', name:'Sunnah Superfood Smoothie', cat:'smoothies', catLabel:'Smoothie',
-  source:"R. Lalarukh's Super-Filling Sunnah Superfood Smoothie · Ramadan Toolkit",
-  servings:1, servesLabel:'smoothie', eggs:0, step:0.5, min:0.5, max:3,
-  blurb:'Thick, filling and gently sweet — the one for suhoor.',
-  ingredients:[
-    {q:0.75, u:'cup', name:'Greek yogurt', g:245},
-    {q:1, u:'cup', name:'milk', g:245, note:'more or less to taste'},
-    {q:1, u:'cup', name:'frozen mango (or any frozen fruit)', g:150},
-    {q:1, u:'tbsp', name:'honey'},
-    {q:1.5, u:'tbsp', name:'chia seeds'},
-    {min:5, max:7, u:'range', name:'black seeds'}
-  ],
-  steps:['Blend everything together until thick and smooth.'],
-  note:'Increase or decrease the milk based on your preferred consistency.'
-},
-{
-  id:'redvelvet', name:'Easy Red Velvet Cupcakes', cat:'cupcakes', catLabel:'Cupcakes',
+  id:'redvelvet', name:'Easy Red Velvet Cupcakes', cat:'dessert', catLabel:'Cupcakes',
   source:"Diva's Can Cook",
   servings:12, servesLabel:'cupcakes', eggs:1, step:1, min:1, max:3,
   blurb:'Soft, cocoa-kissed crumb under a cloud of cream cheese frosting.',
@@ -330,7 +314,7 @@ const RECIPES = [
   ]
 },
 {
-  id:'carrot', name:"Canada's Best Carrot Cake", cat:'cakes', catLabel:'Cake',
+  id:'carrot', name:"Canada's Best Carrot Cake", cat:'dessert', catLabel:'Cake',
   source:'Canadian Living',
   servings:18, servesLabel:'servings', eggs:3, step:1/3, min:1/3, max:3,
   blurb:'Warmly spiced, impossibly moist, with pineapple and pecans in every bite.',
@@ -370,7 +354,7 @@ const RECIPES = [
   note:'Make-ahead: cover with plastic wrap and store at room temperature for up to 2 days. Or wrap with heavy-duty foil and freeze for up to 2 weeks; let thaw before continuing. Icing make-ahead: cover loosely and refrigerate for up to 1 day.'
 },
 {
-  id:'chocolate', name:'The Best Moist Chocolate Cupcakes', cat:'cupcakes', catLabel:'Cupcakes',
+  id:'chocolate', name:'The Best Moist Chocolate Cupcakes', cat:'dessert', catLabel:'Cupcakes',
   source:'Entertaining with Beth',
   servings:12, servesLabel:'cupcakes', eggs:2, step:0.5, min:0.5, max:3,
   blurb:'Dark, damp crumb and a whipped chocolate cream cheese frosting. The crowd-pleaser.',
@@ -412,7 +396,7 @@ const RECIPES = [
   ]
 },
 {
-  id:'vanilla', name:'Perfect Vanilla Cupcakes', cat:'cupcakes', catLabel:'Cupcakes',
+  id:'vanilla', name:'Perfect Vanilla Cupcakes', cat:'dessert', catLabel:'Cupcakes',
   source:"Natasha's Kitchen",
   servings:18, servesLabel:'cupcakes', eggs:3, step:1/3, min:1/3, max:3,
   blurb:'Fluffy, buttery, vanilla-forward — the blank canvas for any topping.',
@@ -451,7 +435,7 @@ const RECIPES = [
   note:'Optional: fold in 1½ cups of chopped strawberries (for 18 cupcakes) with the batter.'
 },
 {
-  id:'chili', name:'The Best Chili', cat:'mains', catLabel:'Main',
+  id:'chili', name:'The Best Chili', cat:'dinner', catLabel:'Chili',
   source:'Moribyan',
   servings:6, servesLabel:'servings', eggs:0, step:0.5, min:0.5, max:3,
   blurb:'Rich, smoky and loaded with beans — a proper big-pot chili.',
@@ -490,7 +474,7 @@ const RECIPES = [
   ]
 },
 {
-  id:'lemonloaf', name:'Lemon Loaf Cake', cat:'cakes', catLabel:'Cake',
+  id:'lemonloaf', name:'Lemon Loaf Cake', cat:'dessert', catLabel:'Cake',
   source:'Moribyan',
   servings:10, servesLabel:'slices', eggs:3, step:1/3, min:1/3, max:3,
   blurb:'A Starbucks-style lemon loaf with a tangy glaze — bright, moist and easy to slice.',
@@ -530,7 +514,7 @@ const RECIPES = [
   ]
 },
 {
-  id:'shakshuka', name:'Shakshuka', cat:'mains', catLabel:'Main',
+  id:'shakshuka', name:'Shakshuka', cat:'breakfast', catLabel:'Shakshuka',
   source:'Moribyan',
   servings:4, servesLabel:'servings', eggs:6, step:0.5, min:0.5, max:3,
   blurb:'Eggs poached in a spiced tomato and pepper sauce, finished with herbs and dried mint.',
@@ -562,7 +546,7 @@ const RECIPES = [
   ]
 },
 {
-  id:'bacookies', name:"BA's Best Chocolate Chip Cookies", cat:'cookies', catLabel:'Cookies',
+  id:'bacookies', name:"BA's Best Chocolate Chip Cookies", cat:'dessert', catLabel:'Cookies',
   source:'Bon Appétit',
   servings:16, servesLabel:'cookies', eggs:1, step:1, min:1, max:3,
   blurb:'Crisp edges, chewy centres, melty chocolate chunks and nutty brown-butter flavour.',
@@ -586,7 +570,7 @@ const RECIPES = [
   ]
 },
 {
-  id:'blueberrypie', name:"BA's Best Blueberry Pie", cat:'cakes', catLabel:'Pie',
+  id:'blueberrypie', name:"BA's Best Blueberry Pie", cat:'dessert', catLabel:'Pie',
   source:'Bon Appétit',
   servings:8, servesLabel:'servings', eggs:1, step:1, min:1, max:3,
   blurb:'Double-crust lattice pie with a jammy, lemony blueberry filling. Serves 8–10.',
@@ -624,7 +608,7 @@ const RECIPES = [
   ]
 },
 {
-  id:'stickydate', name:'Sticky Date Cake', cat:'cakes', catLabel:'Pudding',
+  id:'stickydate', name:'Sticky Date Cake', cat:'dessert', catLabel:'Pudding',
   source:'Moribyan',
   servings:9, servesLabel:'slices', eggs:2, step:0.5, min:0.5, max:3,
   blurb:'Sticky date toffee pudding — moist date cake soaked in warm toffee sauce.',
@@ -664,7 +648,7 @@ const RECIPES = [
   ]
 },
 {
-  id:'pumpkinpudding', name:'Pumpkin Pie Sticky Toffee Pudding', cat:'cakes', catLabel:'Pudding',
+  id:'pumpkinpudding', name:'Pumpkin Pie Sticky Toffee Pudding', cat:'dessert', catLabel:'Pudding',
   source:'Moribyan',
   servings:9, servesLabel:'pieces', eggs:2, step:0.5, min:0.5, max:3,
   blurb:'Sticky toffee pudding with a cozy pumpkin twist, drenched in cinnamon toffee sauce.',
@@ -794,7 +778,7 @@ const footCount = document.getElementById('footCount');
 const overlay = document.getElementById('overlay');
 const sheetInner = document.getElementById('sheetInner');
 
-const CATS = [['all','All'],['cupcakes','Cupcakes'],['cookies','Cookies'],['cakes','Cakes'],['mains','Mains'],['smoothies','Smoothies']];
+const CATS = [['all','All'],['breakfast','Breakfast'],['lunch','Lunch'],['dinner','Dinner'],['dessert','Dessert'],['snacks','Snacks']];
 function renderChips(){
   chipsEl.innerHTML = CATS.map(([v,label])=>{
     const n = v==='all' ? RECIPES.length : RECIPES.filter(r=>r.cat===v).length;
@@ -806,7 +790,7 @@ function matches(r){
   if (cat!=='all' && r.cat!==cat) return false;
   if (!query) return true;
   const q = query.toLowerCase();
-  const hay = (r.name+' '+r.source+' '+r.blurb+' '+
+  const hay = (r.name+' '+r.source+' '+r.blurb+' '+r.cat+' '+r.catLabel+' '+
     r.ingredients.map(i=>i.name).join(' ')+' '+
     (r.frosting||[]).map(i=>i.name).join(' ')).toLowerCase();
   return q.split(/\s+/).every(w=>hay.includes(w));
@@ -830,7 +814,7 @@ function renderGrid(){
   grid.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>openRecipe(c.dataset.id)));
 }
 function renderStats(){
-  const cups = RECIPES.filter(r=>r.cat==='cupcakes').length;
+  const cups = RECIPES.filter(r=>r.catLabel==='Cupcakes').length;
   const cupcakeSvg = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3c-2 2.5-5 3.5-5 6.5a5 5 0 0 0 10 0C17 6.5 14 5.5 12 3Z" fill="#ff9ec6" stroke="#4a3f55" stroke-width="1.6"/><path d="M8 13h8l-1 6a2 2 0 0 1-2 1.6h-2A2 2 0 0 1 9 19l-1-6Z" fill="#ffd166" stroke="#4a3f55" stroke-width="1.6"/></svg>';
   statsEl.innerHTML =
     '<span class="stat">' + RECIPES.length + ' recipes</span>' +
