@@ -1,0 +1,27 @@
+# Fatima's Recipe Book
+
+Fatima's saved baking and cooking recipes in one searchable place.
+
+Live site: https://fjangda7.github.io/fatimas-recipes/
+
+## Recipes
+
+- Sunnah Superfood Smoothie
+- Easy Red Velvet Cupcakes (Diva's Can Cook)
+- Canada's Best Carrot Cake (Canadian Living)
+- The Best Moist Chocolate Cupcakes (Entertaining with Beth)
+- Perfect Vanilla Cupcakes (Natasha's Kitchen)
+
+## Features
+
+- Search by recipe name or ingredient, filter by category
+- Cups / grams toggle (grams by default) using ingredient-specific weights;
+  tablespoons and teaspoons stay as spoons
+- Batch scaling that steps by egg count, so scaling never asks for half an egg
+- Tap a step while baking to keep your place
+- Copy an ingredient list for shopping
+
+## Deploy
+
+This is a plain static site (`index.html`). Pushing to `main` deploys it to
+GitHub Pages automatically via `.github/workflows/deploy.yml`.
