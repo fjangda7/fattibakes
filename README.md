@@ -14,6 +14,10 @@ Live site: https://fjangda7.github.io/fattibakes/
 - The Best Chili (Moribyan)
 - Lemon Loaf Cake (Moribyan)
 - Shakshuka (Moribyan)
+- BA's Best Chocolate Chip Cookies (Bon Appétit)
+- BA's Best Blueberry Pie (Bon Appétit)
+- Sticky Date Cake (Moribyan)
+- Pumpkin Pie Sticky Toffee Pudding (Moribyan)
 
 ## Features
 
