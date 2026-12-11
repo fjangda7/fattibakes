@@ -58,7 +58,7 @@ h2.section-title svg{width:22px; height:22px; flex:none;}
 .card .body{padding:16px 16px 14px;}
 .tag{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.5px; text-transform:uppercase;
   padding:4px 9px; border-radius:999px; border:2px solid var(--ink); margin-bottom:10px;}
-.tag.cupcakes{background:var(--pink);} .tag.cakes{background:var(--lav);} .tag.smoothies{background:var(--mint);} .tag.mains{background:var(--lemon);}
+.tag.cupcakes{background:var(--pink);} .tag.cakes{background:var(--lav);} .tag.smoothies{background:var(--mint);} .tag.mains{background:var(--lemon);} .tag.cookies{background:var(--sky);}
 .card h3{font-size:17px; line-height:1.35; margin-bottom:6px;}
 .card .meta{font-size:12.5px; color:var(--ink-soft); line-height:1.6;}
 .card .foot{margin-top:12px; font-size:12.5px; font-weight:700; color:#e7548a;}
@@ -560,6 +560,152 @@ const RECIPES = [
     'When the sauce is bubbling, crack in the eggs gently, cover and cook 6–7 minutes until the whites are set (less for runny yolks, more for firm).',
     'Garnish with dried mint if using and serve with bread.'
   ]
+},
+{
+  id:'bacookies', name:"BA's Best Chocolate Chip Cookies", cat:'cookies', catLabel:'Cookies',
+  source:'Bon Appétit',
+  servings:16, servesLabel:'cookies', eggs:1, step:1, min:1, max:3,
+  blurb:'Crisp edges, chewy centres, melty chocolate chunks and nutty brown-butter flavour.',
+  ingredients:[
+    {q:1.5, u:'cup', name:'all-purpose flour', g:120, pg:200, note:'plus 1 tbsp; spoon into cup, then level'},
+    {q:1.25, u:'tsp', name:'Diamond Crystal kosher salt', note:'or ¾ tsp Morton'},
+    {q:0.75, u:'tsp', name:'baking soda'},
+    {q:0.75, u:'cup', name:'unsalted butter, divided', g:227, pg:169, note:'1½ sticks'},
+    {q:1, u:'cup', name:'packed dark brown sugar', g:220, pg:200},
+    {q:0.25, u:'cup', name:'granulated sugar', g:200, pg:50},
+    {q:1, u:'ct', name:'large egg'},
+    {q:2, u:'ct', name:'large egg yolks'},
+    {q:2, u:'tsp', name:'vanilla extract'},
+    {q:6, u:'oz', name:'bittersweet chocolate (60–70% cacao), coarsely chopped', note:'170 g; or semisweet chocolate chips'}
+  ],
+  steps:[
+    'Place racks in the upper and lower thirds of the oven and preheat to 375°F (190°C). Whisk the flour, salt and baking soda in a small bowl; set aside.',
+    'Cook ½ cup (1 stick) of the butter in a large saucepan over medium heat, swirling often and scraping the bottom, until it foams then browns, about 4 minutes. Scrape the brown butter and brown bits into a large heatproof bowl, cool 1 minute, then add the remaining ¼ cup butter in small pieces and let it melt in.',
+    'Whisk in both sugars until no lumps remain, then the egg and yolks until smooth (about 30 seconds), then the vanilla. Fold in the dry ingredients just until no dry spots remain, then fold in the chocolate. If scoops slump, rest the dough 5–10 minutes.',
+    'Scoop 16 balls (1½ oz / 3 tbsp each) onto 2 parchment-lined rimmed baking sheets. Bake 8–10 minutes until deep golden brown and firm around the edges; cool on the sheets. Dough balls freeze up to 3 months; bake from frozen with 1–2 extra minutes.'
+  ]
+},
+{
+  id:'blueberrypie', name:"BA's Best Blueberry Pie", cat:'cakes', catLabel:'Pie',
+  source:'Bon Appétit',
+  servings:8, servesLabel:'servings', eggs:1, step:1, min:1, max:3,
+  blurb:'Double-crust lattice pie with a jammy, lemony blueberry filling. Serves 8–10.',
+  ingredientsLabel:'Crust',
+  ingredients:[
+    {q:3.5, u:'cup', name:'all-purpose flour', g:120, pg:437, note:'plus more for dusting'},
+    {q:2, u:'tbsp', name:'granulated sugar'},
+    {q:1.5, u:'tsp', name:'Diamond Crystal kosher salt', note:'or ¾ tsp Morton'},
+    {q:1.5, u:'cup', name:'chilled unsalted butter, cut into pieces', g:227, note:'3 sticks'},
+    {q:0.5, u:'cup', name:'ice water', g:240, note:'plus 1 tbsp more as needed; original swaps half for ¼ cup chilled vodka for a flakier crust'},
+    {q:2, u:'tbsp', name:'fresh lemon juice'}
+  ],
+  frostingLabel:'Filling & Assembly',
+  frostingServings:8,
+  frosting:[
+    {q:4, u:'pint', name:'fresh blueberries, rinsed and drained', note:'8 cups'},
+    {q:5, u:'tbsp', name:'cornstarch'},
+    {q:1, u:'tsp', name:'finely grated lemon zest'},
+    {q:2, u:'tbsp', name:'fresh lemon juice'},
+    {q:0.25, u:'tsp', name:'kosher salt'},
+    {q:0.75, u:'cup', name:'raw or granulated sugar', g:200, note:'plus more for sprinkling'},
+    {q:1, u:'ct', name:'large egg', note:'beaten with 1 tsp water, for egg wash'}
+  ],
+  steps:[
+    'Whisk the flour, sugar and salt in a large bowl. Toss in the butter pieces to coat; rub the butter in quickly with fingertips and palms until smashed into the flour — some flat thin pieces, some pea-size.',
+    'Stir the ice water (and vodka if using) with the lemon juice; drizzle over the dough and mix with a fork into shaggy pieces; knead in the bowl a couple of times — it looks dry, which is right. Turn the large clumps onto a surface; drizzle 1 tbsp ice water over the bits left in the bowl, knead together, and add to the dough.',
+    'Divide the dough in half; press each half into a ¾-inch-thick block, cut into 4 pieces, stack, and press flat again; form a ¾-inch disk, wrap tightly, and press the edges smooth through the plastic. Chill at least 2 hours, preferably overnight.',
+    'Toss the blueberries with the cornstarch, lemon zest, lemon juice, salt and sugar; let sit 30 minutes to draw out the juices.',
+    'Let the dough soften 5 minutes at room temperature; roll each disk on a lightly floured surface to ⅛-inch thick (about a 16-inch round). Chill one round on a parchment-lined sheet; cut the other into twelve 1-inch strips and chill on parchment.',
+    'Place a rack in the centre and preheat the oven to 425°F (220°C); put a foil-lined rimmed sheet in the oven to heat.',
+    'Fit the whole round into a deep pie dish, letting it slump in; press into the edges and trim to a ½-inch overhang. Scrape in the filling and smooth the top.',
+    'Lay 6 strips vertically across the filling about ½ inch apart, starting in the middle. Rotate the dish about 15 degrees and lay the remaining 6 strips over at a narrow angle, or weave. Trim the strip ends to a ½-inch overhang, fold under the bottom crust, pinch to seal, and crimp. Brush with egg wash and sprinkle with raw sugar.',
+    'Freeze the pie 10 minutes; set on the preheated sheet and bake 5 minutes, then reduce to 375°F (190°C) and bake 75–90 minutes more until the crust is deep golden and the juices are thick and vigorously bubbling — tent with foil if browning too fast; do not pull early.',
+    'Cool on a rack at least 4 hours before slicing so the filling sets. Serve with vanilla ice cream if you like.'
+  ]
+},
+{
+  id:'stickydate', name:'Sticky Date Cake', cat:'cakes', catLabel:'Pudding',
+  source:'Moribyan',
+  servings:9, servesLabel:'slices', eggs:2, step:0.5, min:0.5, max:3,
+  blurb:'Sticky date toffee pudding — moist date cake soaked in warm toffee sauce.',
+  ingredientsLabel:'Cake',
+  ingredients:[
+    {q:8, u:'oz', name:'Medjool dates, chopped'},
+    {q:1, u:'cup', name:'boiling milk', g:245},
+    {q:1, u:'tsp', name:'baking soda'},
+    {q:7, u:'tbsp', name:'unsalted butter, softened'},
+    {q:0.5, u:'cup', name:'brown sugar', g:220},
+    {q:2, u:'ct', name:'large eggs, room temperature'},
+    {q:1, u:'tsp', name:'vanilla extract'},
+    {q:1.333, u:'cup', name:'all-purpose flour', g:120},
+    {q:1, u:'tsp', name:'baking powder'},
+    {q:0.5, u:'tsp', name:'salt'}
+  ],
+  frostingLabel:'Toffee Sauce',
+  frostingServings:9,
+  frosting:[
+    {q:0.333, u:'cup', name:'unsalted butter', g:227},
+    {q:1, u:'cup', name:'heavy cream', g:240},
+    {q:0.75, u:'cup', name:'brown sugar', g:220},
+    {q:0, u:'ct', name:'pinch of salt'},
+    {q:1, u:'tsp', name:'vanilla extract'}
+  ],
+  steps:[
+    'Preheat the oven to 350°F (175°C).',
+    'Put the dates, boiling milk and baking soda in a bowl; let sit 10 minutes until the dates soften, then mash into a paste (or blend).',
+    'Whisk the date mixture with the butter, brown sugar, eggs and vanilla until smooth.',
+    'Add the flour, baking powder and salt; combine into a thick batter.',
+    'Line an 8x8-inch pan (or round pan) with parchment or butter it.',
+    'Transfer the batter to the pan; bake 35 minutes until a toothpick comes out clean.',
+    'Meanwhile make the sauce: butter, cream, brown sugar, salt and vanilla in a small pot over medium heat; simmer 3–4 minutes until thickened; set aside.',
+    'Cool the cake 15 minutes; poke holes all over the top with a toothpick or skewer.',
+    'Pour a generous amount of sauce over the top; let it soak in 30 minutes.',
+    'Serve slices with more warm sauce, and ice cream if you like.'
+  ]
+},
+{
+  id:'pumpkinpudding', name:'Pumpkin Pie Sticky Toffee Pudding', cat:'cakes', catLabel:'Pudding',
+  source:'Moribyan',
+  servings:9, servesLabel:'pieces', eggs:2, step:0.5, min:0.5, max:3,
+  blurb:'Sticky toffee pudding with a cozy pumpkin twist, drenched in cinnamon toffee sauce.',
+  ingredientsLabel:'Batter',
+  ingredients:[
+    {q:8, u:'oz', name:'Medjool dates, chopped'},
+    {q:0.75, u:'cup', name:'whole milk', g:245},
+    {q:1, u:'tsp', name:'baking soda'},
+    {q:6, u:'tbsp', name:'unsalted butter, softened'},
+    {q:0.5, u:'cup', name:'light brown sugar', g:220},
+    {q:2, u:'ct', name:'large eggs, room temperature'},
+    {q:1, u:'tsp', name:'vanilla extract'},
+    {q:0.667, u:'cup', name:'pumpkin purée', g:245},
+    {q:1.5, u:'cup', name:'all-purpose flour', g:120},
+    {q:1, u:'tsp', name:'baking powder'},
+    {q:0.5, u:'tsp', name:'salt'},
+    {q:1.5, u:'tsp', name:'pumpkin pie spice'}
+  ],
+  frostingLabel:'Toffee Sauce',
+  frostingServings:9,
+  frosting:[
+    {q:0.5, u:'cup', name:'unsalted butter', g:227},
+    {q:0.75, u:'cup', name:'dark brown sugar', g:220},
+    {q:0.75, u:'cup', name:'heavy cream', g:240},
+    {q:0, u:'ct', name:'pinch of salt'},
+    {q:1, u:'tsp', name:'vanilla extract'},
+    {q:0.25, u:'tsp', name:'cinnamon'}
+  ],
+  steps:[
+    'Preheat the oven to 350°F (175°C); grease and line an 8-inch square pan with parchment.',
+    'Put the dates in a heatproof bowl; bring the milk to a boil, pour it over the dates, and stir in the baking soda (it will bubble); let soften while you prep.',
+    'Cream the butter and light brown sugar until light and fluffy.',
+    'Beat in the eggs one at a time; stir in the vanilla.',
+    'Mix in the pumpkin purée and the date mixture until fully combined.',
+    'Whisk the flour, baking powder, salt and pumpkin pie spice in a separate bowl.',
+    'Fold the dry ingredients into the wet just until combined; do not overmix.',
+    'Spread the batter in the pan; bake 30–35 minutes until a toothpick comes out clean.',
+    'For the sauce: melt the butter in a saucepan over medium heat; stir in the dark brown sugar, cream, cinnamon, salt and vanilla; simmer gently, whisking, 5–7 minutes until smooth and slightly thickened.',
+    'Cool the pudding about 10 minutes; poke holes across the top if you like and pour some warm sauce over to soak in.',
+    'Slice into squares; top each with extra sauce; serve warm with vanilla ice cream or whipped cream.'
+  ]
 }
 ];
 </script>
@@ -601,6 +747,7 @@ function fmtAmount(ing, scale, units){
     if (ing.u === 'tsp') return frac(ing.q*scale) + ' tsp ' + ing.name;
     if (ing.u === 'oz') return frac(ing.q*scale) + ' oz ' + ing.name;
     if (ing.u === 'lb') return frac(ing.q*scale) + ' lb ' + ing.name;
+    if (ing.u === 'pint') return frac(ing.q*scale) + ' ' + (ing.q*scale<=1 ? 'pint' : 'pints') + ' ' + ing.name;
     if (ing.u === 'can') return frac(ing.q*scale) + ' ' + (ing.q*scale<=1 ? 'can' : 'cans') + ' ' + ing.name;
     if (ing.u === 'pkg') return frac(ing.q*scale) + ' pkg ' + ing.name;
     if (ing.u === 'ct'){
@@ -619,6 +766,7 @@ function fmtAmount(ing, scale, units){
     if (ing.u === 'tsp') return frac(ing.q*scale) + ' tsp ' + ing.name;
     if (ing.u === 'oz') return frac(ing.q*scale) + ' oz ' + ing.name;
     if (ing.u === 'lb') return frac(ing.q*scale) + ' lb ' + ing.name;
+    if (ing.u === 'pint') return frac(ing.q*scale) + ' ' + (ing.q*scale<=1 ? 'pint' : 'pints') + ' ' + ing.name;
     if (ing.u === 'can') return frac(ing.q*scale) + ' ' + (ing.q*scale<=1 ? 'can' : 'cans') + ' ' + ing.name;
     if (ing.u === 'pkg') return frac(ing.q*scale) + ' pkg ' + ing.name;
     if (ing.u === 'ct'){
@@ -646,7 +794,7 @@ const footCount = document.getElementById('footCount');
 const overlay = document.getElementById('overlay');
 const sheetInner = document.getElementById('sheetInner');
 
-const CATS = [['all','All'],['cupcakes','Cupcakes'],['cakes','Cakes'],['mains','Mains'],['smoothies','Smoothies']];
+const CATS = [['all','All'],['cupcakes','Cupcakes'],['cookies','Cookies'],['cakes','Cakes'],['mains','Mains'],['smoothies','Smoothies']];
 function renderChips(){
   chipsEl.innerHTML = CATS.map(([v,label])=>{
     const n = v==='all' ? RECIPES.length : RECIPES.filter(r=>r.cat===v).length;
@@ -723,7 +871,7 @@ function openRecipe(id){
       </div>
       <button class="copy-btn" id="copyBtn" type="button">⧉ Copy ingredients</button>
     </div>
-    <h4>Ingredients</h4>
+    <h4>${r.ingredientsLabel||'Ingredients'}</h4>
     ${ingListHTML(r.ingredients, s)}
     ${r.frosting ? `<h4>${frostLabel}</h4>${ingListHTML(r.frosting, s)}` : ''}
     <h4>Steps <span style="text-transform:none; letter-spacing:0; color:var(--ink-soft); font-weight:400;">— tap one to keep your place</span></h4>
@@ -753,7 +901,7 @@ function copyIngredients(r, btn){
   const s = scales[r.id];
   const makes = Math.round(r.servings*s);
   const lines = [r.name + ' — makes ' + makes + ' ' + r.servesLabel, ''];
-  lines.push('Ingredients:');
+  lines.push((r.ingredientsLabel||'Ingredients') + ':');
   r.ingredients.forEach(i=>lines.push('• ' + fmtAmount(i, s, units) + fmtNote(i)));
   if (r.frosting){
     lines.push('');
