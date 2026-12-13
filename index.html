@@ -247,7 +247,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12px; padding:26px 16
       <svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V10l7-6 7 6v11" stroke="#4a3f55" stroke-width="2" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="#e7548a" stroke-width="2" stroke-linejoin="round"/></svg>
       Add another recipe
     </h2>
-    <p>More recipes are saved in Notes, in Claude, and on handwritten cards. Send the next one over — a photo, a paste, or a voice note — and it can be added here with the same cups-to-grams conversion and egg-safe scaling.</p>
+    <p>More recipes are saved in Notes, in Claude, and on handwritten cards. Send the next one over — a photo, a paste, or a voice note — and it can be added here with the same cups-to-grams conversion and scaling by single eggs.</p>
   </section>
 </main>
 <footer>
@@ -291,7 +291,7 @@ const RECIPES = [
   frostingLabel:'Frosting',
   frostingServings:12,
   frosting:[
-    {q:4, u:'oz', name:'cream cheese, room temperature', note:'½ of an 8 oz block'},
+    {q:4, u:'oz', name:'cream cheese, room temperature', note:'from an 8 oz block'},
     {q:2, u:'tbsp', name:'butter, softened at room temperature (do not melt)'},
     {q:1, u:'cup', name:'powdered sugar', g:120}
   ],
@@ -337,7 +337,7 @@ const RECIPES = [
   frostingLabel:'Icing',
   frostingServings:18,
   frosting:[
-    {q:8, u:'oz', name:'cream cheese, softened', note:'1 package (250 g)'},
+    {q:8, u:'oz', name:'cream cheese, softened', note:'package is 250 g'},
     {q:0.25, u:'cup', name:'butter, softened', g:227},
     {q:0.5, u:'tsp', name:'vanilla'},
     {q:1, u:'cup', name:'icing sugar', g:120}
@@ -407,7 +407,7 @@ const RECIPES = [
     {q:0.75, u:'cup', name:'unsalted butter, softened', g:227},
     {q:1.13, u:'cup', name:'sugar', g:200},
     {q:3, u:'ct', name:'large eggs, room temperature'},
-    {q:2, u:'tsp', name:'pure vanilla extract', note:'plus 1 tsp for the frosting'},
+    {q:2, u:'tsp', name:'pure vanilla extract', noteScaled:[1,'tsp','plus ',' for the frosting']},
     {q:0.75, u:'cup', name:'buttermilk, or plain kefir, room temperature', g:245}
   ],
   frostingLabel:'Frosting (whipped cream cheese)',
@@ -483,7 +483,7 @@ const RECIPES = [
     {q:1, u:'tsp', name:'baking powder'},
     {q:0.5, u:'tsp', name:'baking soda'},
     {q:0.5, u:'tsp', name:'salt'},
-    {q:1, u:'pkg', name:'lemon instant pudding (3.2 oz)'},
+    {q:1, u:'pkg', name:'lemon instant pudding (3.2 oz)', pg:91},
     {q:1.25, u:'cup', name:'white granulated sugar', g:200},
     {q:3, u:'ct', name:'large eggs'},
     {q:0.5, u:'cup', name:'vegetable oil', g:218},
@@ -516,7 +516,7 @@ const RECIPES = [
 {
   id:'shakshuka', name:'Shakshuka', cat:'breakfast', catLabel:'Shakshuka',
   source:'Moribyan',
-  servings:4, servesLabel:'servings', eggs:6, step:0.5, min:0.5, max:3,
+  servings:4, servesLabel:'servings', eggs:6, step:1/6, min:1/6, max:3,
   blurb:'Eggs poached in a spiced tomato and pepper sauce, finished with herbs and dried mint.',
   ingredients:[
     {min:2, max:3, u:'range', name:'tbsp olive oil'},
@@ -524,9 +524,10 @@ const RECIPES = [
     {q:3, u:'ct', name:'tomatoes, diced'},
     {q:1, u:'ct', name:'red bell pepper, diced'},
     {q:2, u:'tsp', name:'minced garlic'},
-    {q:0.75, u:'cup', name:'water', g:240, note:'up to 1 cup'},
+    {q:0.75, u:'cup', name:'water', g:240, noteScaled:[1,'cup','up to ','']},
     {q:0.25, u:'tsp', name:'turmeric'},
     {q:1, u:'tsp', name:'paprika'},
+    {q:1, u:'tsp', name:'Italian seasoning', note:'Fatima likes adding this, to taste'},
     {q:0.5, u:'tsp', name:'cumin'},
     {q:0.5, u:'tsp', name:'ginger'},
     {q:1, u:'tsp', name:'salt'},
@@ -534,13 +535,13 @@ const RECIPES = [
     {q:0, u:'ct', name:'dash of cayenne powder, to taste'},
     {q:2, u:'tbsp', name:'cilantro, chopped'},
     {q:2, u:'tbsp', name:'parsley, chopped'},
-    {q:6, u:'ct', name:'large eggs', note:'5–6'},
+    {q:6, u:'ct', name:'large eggs', note:'original recipe says 5–6'},
     {q:0, u:'ct', name:'dried mint, for garnish (optional)'}
   ],
   steps:[
     'Heat the olive oil in a deep pan over medium heat, add the tomato paste and sauté 2 minutes to cook off the acidity, then add the garlic and sauté briefly.',
     'Stir in the tomatoes and red bell pepper and cook 4–6 minutes until softened.',
-    'Add the water and spices — turmeric, paprika, cumin, ginger, salt, black pepper and cayenne — mix and cook 2 more minutes; stir in the parsley and cilantro, then taste and adjust.',
+    'Add the water and spices — turmeric, paprika, Italian seasoning, cumin, ginger, salt, black pepper and cayenne — mix and cook 2 more minutes; stir in the parsley and cilantro, then taste and adjust.',
     'When the sauce is bubbling, crack in the eggs gently, cover and cook 6–7 minutes until the whites are set (less for runny yolks, more for firm).',
     'Garnish with dried mint if using and serve with bread.'
   ]
@@ -551,16 +552,16 @@ const RECIPES = [
   servings:16, servesLabel:'cookies', eggs:1, step:1, min:1, max:3,
   blurb:'Crisp edges, chewy centres, melty chocolate chunks and nutty brown-butter flavour.',
   ingredients:[
-    {q:1.5, u:'cup', name:'all-purpose flour', g:120, pg:200, note:'plus 1 tbsp; spoon into cup, then level'},
-    {q:1.25, u:'tsp', name:'Diamond Crystal kosher salt', note:'or ¾ tsp Morton'},
+    {q:1.5, u:'cup', name:'all-purpose flour', g:120, pg:200, noteScaled:[1,'tbsp','plus ',' more; spoon into cup, then level']},
+    {q:1.25, u:'tsp', name:'Diamond Crystal kosher salt', noteScaled:[0.75,'tsp','or ',' Morton']},
     {q:0.75, u:'tsp', name:'baking soda'},
-    {q:0.75, u:'cup', name:'unsalted butter, divided', g:227, pg:169, note:'1½ sticks'},
+    {q:0.75, u:'cup', name:'unsalted butter, divided', g:227, pg:169, noteScaled:[1.5,'sticks','','']},
     {q:1, u:'cup', name:'packed dark brown sugar', g:220, pg:200},
     {q:0.25, u:'cup', name:'granulated sugar', g:200, pg:50},
     {q:1, u:'ct', name:'large egg'},
     {q:2, u:'ct', name:'large egg yolks'},
     {q:2, u:'tsp', name:'vanilla extract'},
-    {q:6, u:'oz', name:'bittersweet chocolate (60–70% cacao), coarsely chopped', note:'170 g; or semisweet chocolate chips'}
+    {q:6, u:'oz', name:'bittersweet chocolate (60–70% cacao), coarsely chopped', note:'or semisweet chocolate chips'}
   ],
   steps:[
     'Place racks in the upper and lower thirds of the oven and preheat to 375°F (190°C). Whisk the flour, salt and baking soda in a small bowl; set aside.',
@@ -578,21 +579,21 @@ const RECIPES = [
   ingredients:[
     {q:3.5, u:'cup', name:'all-purpose flour', g:120, pg:437, note:'plus more for dusting'},
     {q:2, u:'tbsp', name:'granulated sugar'},
-    {q:1.5, u:'tsp', name:'Diamond Crystal kosher salt', note:'or ¾ tsp Morton'},
-    {q:1.5, u:'cup', name:'chilled unsalted butter, cut into pieces', g:227, note:'3 sticks'},
-    {q:0.5, u:'cup', name:'ice water', g:240, note:'plus 1 tbsp more as needed; original swaps half for ¼ cup chilled vodka for a flakier crust'},
+    {q:1.5, u:'tsp', name:'Diamond Crystal kosher salt', noteScaled:[0.75,'tsp','or ',' Morton']},
+    {q:1.5, u:'cup', name:'chilled unsalted butter, cut into pieces', g:227, noteScaled:[3,'sticks','','']},
+    {q:0.5, u:'cup', name:'ice water', g:240, noteScaled:[1,'tbsp','plus ',' more as needed'], note:'original swaps half the water for chilled vodka for a flakier crust'},
     {q:2, u:'tbsp', name:'fresh lemon juice'}
   ],
   frostingLabel:'Filling & Assembly',
   frostingServings:8,
   frosting:[
-    {q:4, u:'pint', name:'fresh blueberries, rinsed and drained', note:'8 cups'},
+    {q:4, u:'pint', name:'fresh blueberries, rinsed and drained', pg:1180, noteScaled:[8,'cups','','']},
     {q:5, u:'tbsp', name:'cornstarch'},
     {q:1, u:'tsp', name:'finely grated lemon zest'},
     {q:2, u:'tbsp', name:'fresh lemon juice'},
     {q:0.25, u:'tsp', name:'kosher salt'},
     {q:0.75, u:'cup', name:'raw or granulated sugar', g:200, note:'plus more for sprinkling'},
-    {q:1, u:'ct', name:'large egg', note:'beaten with 1 tsp water, for egg wash'}
+    {q:1, u:'ct', name:'large egg', noteScaled:[1,'tsp','beaten with ',' water, for egg wash']}
   ],
   steps:[
     'Whisk the flour, sugar and salt in a large bowl. Toss in the butter pieces to coat; rub the butter in quickly with fingertips and palms until smashed into the flour — some flat thin pieces, some pea-size.',
@@ -694,7 +695,7 @@ const RECIPES = [
 ];
 </script>
 <script>
-const FRACS = [[0,''],[1/8,'⅛'],[1/4,'¼'],[1/3,'⅓'],[3/8,'⅜'],[1/2,'½'],[5/8,'⅝'],[2/3,'⅔'],[3/4,'¾'],[7/8,'⅞']];
+const FRACS = [[0,''],[1/8,'⅛'],[1/6,'⅙'],[1/4,'¼'],[1/3,'⅓'],[3/8,'⅜'],[1/2,'½'],[5/8,'⅝'],[2/3,'⅔'],[3/4,'¾'],[5/6,'⅚'],[7/8,'⅞'],[1,'']];
 function frac(x){
   if (x <= 0) return '0';
   const whole = Math.floor(x + 1e-9);
@@ -710,10 +711,10 @@ function roundGrams(g){
   if (g >= 50) return Math.round(g);
   return Math.round(g*2)/2;
 }
-function plural(n, one, many){ return n === 1 ? one : many; }
+function plural(n, one, many){ return n <= 1 ? one : many; }
 function fmtAmount(ing, scale, units){
   if (ing.u === 'range'){
-    const a = Math.round(ing.min*scale), b = Math.round(ing.max*scale);
+    const a = frac(ing.min*scale), b = frac(ing.max*scale);
     return (a===b ? a : a + '–' + b) + ' ' + ing.name;
   }
   if (ing.q === 0) return ing.name; // garnish / to taste items
@@ -727,17 +728,17 @@ function fmtAmount(ing, scale, units){
       const g = roundGrams(ing.q*(ing.dens ?? 1)*scale);
       return g + ' g ' + ing.name;
     }
-    if (ing.u === 'tbsp') return frac(ing.q*scale) + ' tbsp ' + ing.name;
-    if (ing.u === 'tsp') return frac(ing.q*scale) + ' tsp ' + ing.name;
-    if (ing.u === 'oz') return frac(ing.q*scale) + ' oz ' + ing.name;
-    if (ing.u === 'lb') return frac(ing.q*scale) + ' lb ' + ing.name;
-    if (ing.u === 'pint') return frac(ing.q*scale) + ' ' + (ing.q*scale<=1 ? 'pint' : 'pints') + ' ' + ing.name;
+    if (ing.u === 'tbsp'){ const v = ing.q*scale; return v < 0.5 ? frac(v*3) + ' tsp ' + ing.name : frac(v) + ' tbsp ' + ing.name; }
+    if (ing.u === 'tsp'){ const v = ing.q*scale; return v < 0.06 ? 'pinch ' + ing.name : frac(v) + ' tsp ' + ing.name; }
+    if (ing.u === 'oz') return roundGrams(ing.q*28.35*scale) + ' g ' + ing.name;
+    if (ing.u === 'lb') return roundGrams(ing.q*453.6*scale) + ' g ' + ing.name;
+    if (ing.u === 'pint') return ing.pg !== undefined ? roundGrams(ing.pg*scale) + ' g ' + ing.name : frac(ing.q*scale) + ' ' + (ing.q*scale<=1 ? 'pint' : 'pints') + ' ' + ing.name;
     if (ing.u === 'can') return frac(ing.q*scale) + ' ' + (ing.q*scale<=1 ? 'can' : 'cans') + ' ' + ing.name;
-    if (ing.u === 'pkg') return frac(ing.q*scale) + ' pkg ' + ing.name;
+    if (ing.u === 'pkg') return ing.pg !== undefined ? roundGrams(ing.pg*scale) + ' g ' + ing.name : frac(ing.q*scale) + ' pkg ' + ing.name;
     if (ing.u === 'ct'){
-      const n = Math.round(ing.q*scale);
-      const nm = n===1 ? ing.name.replace('eggs','egg') : ing.name;
-      return n + ' ' + nm;
+      const v = ing.q*scale;
+      const nm = Math.abs(v-1) < 1e-9 ? ing.name.replace('eggs','egg') : ing.name.replace(/\begg(,|$)/, 'eggs$1');
+      return frac(v) + ' ' + nm;
     }
   } else {
     if (ing.u === 'cup'){
@@ -746,22 +747,32 @@ function fmtAmount(ing, scale, units){
     }
     if (ing.u === 'g') return roundGrams(ing.q*scale) + ' g ' + ing.name;
     if (ing.u === 'ml') return Math.round(ing.q*scale) + ' ml ' + ing.name;
-    if (ing.u === 'tbsp') return frac(ing.q*scale) + ' tbsp ' + ing.name;
-    if (ing.u === 'tsp') return frac(ing.q*scale) + ' tsp ' + ing.name;
+    if (ing.u === 'tbsp'){ const v = ing.q*scale; return v < 0.5 ? frac(v*3) + ' tsp ' + ing.name : frac(v) + ' tbsp ' + ing.name; }
+    if (ing.u === 'tsp'){ const v = ing.q*scale; return v < 0.06 ? 'pinch ' + ing.name : frac(v) + ' tsp ' + ing.name; }
     if (ing.u === 'oz') return frac(ing.q*scale) + ' oz ' + ing.name;
     if (ing.u === 'lb') return frac(ing.q*scale) + ' lb ' + ing.name;
     if (ing.u === 'pint') return frac(ing.q*scale) + ' ' + (ing.q*scale<=1 ? 'pint' : 'pints') + ' ' + ing.name;
     if (ing.u === 'can') return frac(ing.q*scale) + ' ' + (ing.q*scale<=1 ? 'can' : 'cans') + ' ' + ing.name;
     if (ing.u === 'pkg') return frac(ing.q*scale) + ' pkg ' + ing.name;
     if (ing.u === 'ct'){
-      const n = Math.round(ing.q*scale);
-      const nm = n===1 ? ing.name.replace('eggs','egg') : ing.name;
-      return n + ' ' + nm;
+      const v = ing.q*scale;
+      const nm = Math.abs(v-1) < 1e-9 ? ing.name.replace('eggs','egg') : ing.name.replace(/\begg(,|$)/, 'eggs$1');
+      return frac(v) + ' ' + nm;
     }
   }
   return ing.name;
 }
-function fmtNote(ing){ return ing.note ? ' — ' + ing.note : ''; }
+function fmtNote(ing, scale){
+  const parts = [];
+  if (ing.noteScaled){
+    const [q, u, pre, post] = ing.noteScaled;
+    if (units === 'grams' && u === 'cup' && ing.g) parts.push(pre + roundGrams(q*ing.g*scale) + ' g' + post);
+    else parts.push(pre + frac(q*scale) + (u ? ' ' + u : '') + post);
+  }
+  if (ing.note) parts.push(ing.note);
+  return parts.length ? ' — ' + parts.join('; ') : '';
+}
+function approx(n){ return Math.abs(n - Math.round(n)) < 1e-9 ? String(Math.round(n)) : '~' + Math.round(n); }
 
 let units = 'grams';
 let cat = 'all';
@@ -800,7 +811,7 @@ function renderGrid(){
   empty.classList.toggle('show', list.length===0);
   grid.innerHTML = list.map(r=>{
     const s = scales[r.id];
-    const makes = Math.round(r.servings*s);
+    const makes = approx(r.servings*s);
     return `<button class="card" data-id="${r.id}" type="button">
       <div class="band"></div>
       <div class="body">
@@ -822,22 +833,22 @@ function renderStats(){
   footCount.textContent = RECIPES.length + ' recipes \u00B7 more coming as Fatima sends them';
 }
 function ingListHTML(list, scale){
-  return '<ul class="ing">' + list.map(i=>`<li>${fmtAmount(i, scale, units)}${fmtNote(i)}</li>`).join('') + '</ul>';
+  return '<ul class="ing">' + list.map(i=>`<li>${fmtAmount(i, scale, units)}${fmtNote(i, scale)}</li>`).join('') + '</ul>';
 }
 function vanillaNote(scale){
   const amt = units==='grams'
     ? roundGrams(1.5*150*scale) + ' g'
     : frac(1.5*scale) + ' ' + plural(1.5*scale,'cup','cups');
-  return 'Optional: fold in ' + amt + ' of chopped strawberries (for ' + Math.round(18*scale) + ' cupcakes) with the batter.';
+  return 'Optional: fold in ' + amt + ' of chopped strawberries (for ' + approx(18*scale) + ' cupcakes) with the batter.';
 }
 function openRecipe(id){
   const r = RECIPES.find(x=>x.id===id);
   const s = scales[id];
-  const makes = Math.round(r.servings*s);
+  const makes = approx(r.servings*s);
   const eggs = r.eggs ? Math.round(r.eggs*s) : 0;
-  const scaleLabel = frac(s) + '×';
+  const scaleLabel = r.eggs ? eggs + ' egg' + (eggs===1?'':'s') : frac(s) + '× batch';
   const frostLabel = r.frostingLabel
-    ? r.frostingLabel + (r.frostingServings ? ' (for ' + Math.round(r.frostingServings*s) + ')' : '')
+    ? r.frostingLabel + (r.frostingServings ? ' (for ' + approx(r.frostingServings*s) + ')' : '')
     : '';
   const note = r.note ? (r.id==='vanilla' ? vanillaNote(s) : r.note) : '';
   sheetInner.innerHTML = `
@@ -850,7 +861,7 @@ function openRecipe(id){
     <div class="controls">
       <div class="stepper">
         <button id="minusBtn" type="button" ${s<=r.min+1e-9?'disabled':''} aria-label="Smaller batch">−</button>
-        <span class="scale-label">${scaleLabel} batch<small>makes ${makes} ${r.servesLabel}${r.eggs? ' · ' + eggs + ' egg' + (eggs===1?'':'s') : ''}</small></span>
+        <span class="scale-label">${scaleLabel}<small>makes ${makes} ${r.servesLabel}${r.eggs? ' · ' + (+s.toFixed(2)) + '× batch' : ''}</small></span>
         <button id="plusBtn" type="button" ${s>=r.max-1e-9?'disabled':''} aria-label="Bigger batch">+</button>
       </div>
       <button class="copy-btn" id="copyBtn" type="button">⧉ Copy ingredients</button>
@@ -866,7 +877,7 @@ function openRecipe(id){
       }).join('')}
     </ol>
     ${note ? `<p class="note">${note}</p>` : ''}
-    <p class="note" style="border-style:solid;">Tip: amounts are shown in ${units==='grams'?'grams':'cups'} — switch any time with the toggle at the top. Scaling never asks for half an egg.</p>`;
+    <p class="note" style="border-style:solid;">Tip: amounts are shown in ${units==='grams'?'grams':'cups'} — switch any time with the toggle at the top.${r.eggs ? ' The − and + buttons change the recipe by one egg at a time, and everything else scales with it.' : ' The − and + buttons scale the batch by halves.'}</p>`;
   overlay.classList.add('open');
   document.getElementById('closeBtn').addEventListener('click', closeRecipe);
   document.getElementById('minusBtn').addEventListener('click', ()=>{ scales[id]=Math.max(r.min, +(s-r.step).toFixed(4)); openRecipe(id); });
@@ -883,14 +894,15 @@ overlay.addEventListener('click', e=>{ if (e.target===overlay) closeRecipe(); })
 document.addEventListener('keydown', e=>{ if (e.key==='Escape') closeRecipe(); });
 function copyIngredients(r, btn){
   const s = scales[r.id];
-  const makes = Math.round(r.servings*s);
-  const lines = [r.name + ' — makes ' + makes + ' ' + r.servesLabel, ''];
+  const makes = approx(r.servings*s);
+  const eggs = r.eggs ? Math.round(r.eggs*s) : 0;
+  const lines = [r.name + ' — makes ' + makes + ' ' + r.servesLabel + (r.eggs ? ' (' + eggs + ' egg' + (eggs===1?'':'s') + ')' : ''), ''];
   lines.push((r.ingredientsLabel||'Ingredients') + ':');
-  r.ingredients.forEach(i=>lines.push('• ' + fmtAmount(i, s, units) + fmtNote(i)));
+  r.ingredients.forEach(i=>lines.push('• ' + fmtAmount(i, s, units) + fmtNote(i, s)));
   if (r.frosting){
     lines.push('');
-    lines.push((r.frostingLabel||'Frosting') + (r.frostingServings ? ' (for ' + Math.round(r.frostingServings*s) + ')' : '') + ':');
-    r.frosting.forEach(i=>lines.push('• ' + fmtAmount(i, s, units) + fmtNote(i)));
+    lines.push((r.frostingLabel||'Frosting') + (r.frostingServings ? ' (for ' + approx(r.frostingServings*s) + ')' : '') + ':');
+    r.frosting.forEach(i=>lines.push('• ' + fmtAmount(i, s, units) + fmtNote(i, s)));
   }
   const text = lines.join('\n');
   const done = ()=>{ btn.textContent = '✓ Copied'; setTimeout(()=>{ btn.textContent = '⧉ Copy ingredients'; }, 1800); };
