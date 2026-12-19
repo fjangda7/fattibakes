@@ -555,7 +555,7 @@ const RECIPES = [
     {q:1.5, u:'cup', name:'all-purpose flour', g:120, pg:200, noteScaled:[1,'tbsp','plus ',' more; spoon into cup, then level']},
     {q:1.25, u:'tsp', name:'Diamond Crystal kosher salt', noteScaled:[0.75,'tsp','or ',' Morton']},
     {q:0.75, u:'tsp', name:'baking soda'},
-    {q:0.75, u:'cup', name:'unsalted butter, divided', g:227, pg:169, noteScaled:[1.5,'sticks','','']},
+    {q:0.75, u:'cup', name:'unsalted butter, divided', g:227, pg:170, divided:[0.5,0.25]},
     {q:1, u:'cup', name:'packed dark brown sugar', g:220, pg:200},
     {q:0.25, u:'cup', name:'granulated sugar', g:200, pg:50},
     {q:1, u:'ct', name:'large egg'},
@@ -565,9 +565,9 @@ const RECIPES = [
   ],
   steps:[
     'Place racks in the upper and lower thirds of the oven and preheat to 375°F (190°C). Whisk the flour, salt and baking soda in a small bowl; set aside.',
-    'Cook ½ cup (1 stick) of the butter in a large saucepan over medium heat, swirling often and scraping the bottom, until it foams then browns, about 4 minutes. Scrape the brown butter and brown bits into a large heatproof bowl, cool 1 minute, then add the remaining ¼ cup butter in small pieces and let it melt in.',
+    'Cook {brownButter} of the butter in a large saucepan over medium heat, swirling often and scraping the bottom, until it foams then browns, about 4 minutes. Scrape the brown butter and brown bits into a large heatproof bowl, cool 1 minute, then add the remaining {remainingButter} butter in small pieces and let it melt in.',
     'Whisk in both sugars until no lumps remain, then the egg and yolks until smooth (about 30 seconds), then the vanilla. Fold in the dry ingredients just until no dry spots remain, then fold in the chocolate. If scoops slump, rest the dough 5–10 minutes.',
-    'Scoop 16 balls (1½ oz / 3 tbsp each) onto 2 parchment-lined rimmed baking sheets. Bake 8–10 minutes until deep golden brown and firm around the edges; cool on the sheets. Dough balls freeze up to 3 months; bake from frozen with 1–2 extra minutes.'
+    'Scoop {cookieCount} balls (1½ oz / 3 tbsp each) onto {sheetCount} parchment-lined rimmed baking sheets (bake in batches if needed). Bake 8–10 minutes until deep golden brown and firm around the edges; cool on the sheets. Dough balls freeze up to 3 months; bake from frozen with 1–2 extra minutes.'
   ]
 },
 {
@@ -1053,6 +1053,11 @@ function fmtAmount(ing, scale, units){
 }
 function fmtNote(ing, scale){
   const parts = [];
+  if (ing.divided){
+    const [a,b] = ing.divided;
+    if (units === 'grams') parts.push(roundGrams(a*226.8*scale) + ' g to brown + ' + roundGrams(b*226.8*scale) + ' g to melt in after');
+    else parts.push(frac(a*scale) + ' ' + plural(a*scale,'cup','cups') + ' to brown + ' + frac(b*scale) + ' ' + plural(b*scale,'cup','cups') + ' to melt in after');
+  }
   if (ing.noteScaled){
     const [q, u, pre, post] = ing.noteScaled;
     if (units === 'grams' && u === 'cup' && ing.g) parts.push(pre + roundGrams(q*ing.g*scale) + ' g' + post);
@@ -1060,6 +1065,13 @@ function fmtNote(ing, scale){
   }
   if (ing.note) parts.push(ing.note);
   return parts.length ? ' — ' + parts.join('; ') : '';
+}
+function fmtStep(st, scale){
+  const cupAmt = q => units === 'grams' ? roundGrams(q*226.8*scale) + ' g' : frac(q*scale) + ' ' + plural(q*scale,'cup','cups');
+  return st.replace('{brownButter}', cupAmt(0.5))
+           .replace('{remainingButter}', cupAmt(0.25))
+           .replace('{cookieCount}', Math.round(16*scale))
+           .replace('{sheetCount}', Math.round(2*scale));
 }
 function approx(n){ return Math.abs(n - Math.round(n)) < 1e-9 ? String(Math.round(n)) : '~' + Math.round(n); }
 
@@ -1160,7 +1172,7 @@ function openRecipe(id){
     ${r.frosting ? `<h4>${frostLabel}</h4>${ingListHTML(r.frosting, s)}` : ''}
     <h4>Steps <span style="text-transform:none; letter-spacing:0; color:var(--ink-soft); font-weight:400;">— tap one to keep your place</span></h4>
     <ol class="steps" id="stepsList">
-      ${r.steps.map((st,i)=>{
+      ${r.steps.map((st0,i)=>{ const st = fmtStep(st0, s);
         const cls = i===activeStep[id] ? 'active' : (activeStep[id]>=0 && i<activeStep[id] ? 'done' : '');
         return `<li class="${cls}" data-i="${i}">${st}</li>`;
       }).join('')}
