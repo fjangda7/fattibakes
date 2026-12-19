@@ -797,7 +797,134 @@ const RECIPES = [
     'When the Instant Pot is done, add the garam masala, then pour in the fried onion oil mixture (tarka). Stir and serve.'
   ],
   note:'Tomato sauce swap: use ½–¾ cup tomato sauce/passata instead of the 2 tomatoes, and reduce the water to 1¼ cups since the sauce is already liquidy (add a splash after pressure cooking if it is too thick). If the sauce is salted, start with ½ tsp salt and adjust at the end; if it tastes sharp, a tiny pinch of sugar balances it.'
+},
+{
+  id:'brownbutterbanana', name:'Brown Butter Banana Bread', cat:'dessert', catLabel:'Bread',
+  source:"Fatima's notebook",
+  servings:10, servesLabel:'slices', eggs:1, step:1, min:1, max:3,
+  blurb:'Brown butter banana bread with chocolate chips, walnuts and a cinnamon crumble, plus an optional glaze.',
+  ingredients:[
+    {q:3, u:'ct', name:'overripe bananas'},
+    {q:1, u:'tsp', name:'vanilla'},
+    {q:1, u:'ct', name:'egg'},
+    {q:0.75, u:'cup', name:'brown sugar', g:200},
+    {q:113.4, u:'g', name:'browned butter (1 stick)'},
+    {q:2, u:'cup', name:'all-purpose flour', g:120},
+    {q:1, u:'tsp', name:'baking soda'},
+    {q:0.25, u:'tsp', name:'salt'},
+    {q:0.25, u:'tsp', name:'ground coffee'},
+    {q:0.25, u:'tsp', name:'cinnamon'},
+    {q:2/3, u:'cup', name:'chocolate chips', g:170},
+    {q:1/3, u:'cup', name:'walnuts', g:120}
+  ],
+  frostingLabel:'Crumble + optional glaze',
+  frosting:[
+    {q:0.25, u:'cup', name:'brown sugar, for the crumble', g:200},
+    {q:2, u:'tbsp', name:'butter, melted, for the crumble'},
+    {q:0.25, u:'tsp', name:'cinnamon, for the crumble'},
+    {min:3, max:4, u:'range', name:'tbsp all-purpose flour, for the crumble (add until crumble consistency)'},
+    {q:0, u:'ct', name:'icing sugar, cinnamon and a little milk, whisked, for the optional glaze'}
+  ],
+  steps:[
+    'Combine the wet ingredients with the dry ingredients.',
+    'Fill a loaf pan with the batter and sprinkle the crumble on top.',
+    'Bake at 350°F for 50 minutes total: 30 minutes uncovered, then the last 20 minutes loosely covered with tinfoil.',
+    'Optional glaze: whisk icing sugar, cinnamon and a little milk, and spread on top after baking.'
+  ]
+},
+{
+  id:'usamamomcookies', name:"Usama's Mom's Chocolate Chip Cookies", cat:'dessert', catLabel:'Cookies',
+  source:"Usama's mom's recipe",
+  servings:24, servesLabel:'cookies', eggs:1, step:1, min:1, max:3,
+  blurb:'Chocolate chip cookies with quick oats, toffee bits and lots of semi-sweet chocolate.',
+  ingredients:[
+    {q:227, u:'g', name:'soft butter'},
+    {q:165, u:'g', name:'brown sugar'},
+    {q:100, u:'g', name:'white sugar'},
+    {q:1, u:'ct', name:'egg'},
+    {q:2, u:'tsp', name:'vanilla'},
+    {q:219, u:'g', name:'all-purpose flour'},
+    {q:1, u:'tsp', name:'baking soda'},
+    {q:81, u:'g', name:'quick oats'},
+    {q:160, u:'g', name:'toffee bits (Skor)'},
+    {q:350, u:'g', name:'semi-sweet chocolate chips'},
+    {q:1, u:'tsp', name:'salt'}
+  ],
+  steps:[
+    'Preheat the oven to 375°F.',
+    'Beat the butter and sugars together.',
+    'Add the egg and vanilla and continue to beat.',
+    'Add the flour, baking soda and oats; beat until just combined.',
+    'Mix in the toffee bits and chocolate chips by hand.',
+    'Bake 8–12 minutes.'
+  ]
+},
+{
+  id:'stickytoffeenosugar', name:'Sticky Toffee Pudding (No Sugar)', cat:'dessert', catLabel:'Pudding',
+  source:"Fatima's notebook",
+  servings:8, servesLabel:'servings', eggs:2, step:0.5, min:0.5, max:3,
+  blurb:'Date cake sweetened with dates and a honey toffee sauce — no refined sugar in the cake or sauce.',
+  ingredientsLabel:'Cake',
+  ingredients:[
+    {q:340, u:'g', name:'dates (12 ounces), chopped'},
+    {q:1, u:'cup', name:'milk', g:244},
+    {q:1, u:'tsp', name:'baking soda'},
+    {q:100, u:'g', name:'butter, softened'},
+    {q:2, u:'ct', name:'large eggs, room temperature'},
+    {q:1, u:'tsp', name:'vanilla'},
+    {q:160, u:'g', name:'all-purpose flour'},
+    {q:1, u:'tsp', name:'baking powder'},
+    {q:0.5, u:'tsp', name:'salt'}
+  ],
+  frostingLabel:'Toffee sauce',
+  frosting:[
+    {q:80, u:'g', name:'butter, for the sauce'},
+    {q:238, u:'g', name:'heavy cream, for the sauce'},
+    {q:0.5, u:'cup', name:'honey, for the sauce', g:340},
+    {q:0, u:'ct', name:'pinch of salt, for the sauce'},
+    {q:1, u:'tsp', name:'vanilla, for the sauce'}
+  ],
+  steps:[
+    'Preheat the oven to 350°F.',
+    'In a stand mixing bowl, add the chopped dates, milk and baking soda. Wait 10 minutes, then mash together using a fork or whisk.',
+    'Add the butter, eggs and vanilla and whisk.',
+    'Add the all-purpose flour, baking powder and salt; mix together.',
+    'Bake 35 minutes in a parchment-lined square pan.',
+    'Cool the cake 15 minutes. Meanwhile, make the toffee sauce by adding all the sauce ingredients to a pan and simmering 5–7 minutes until thickened.',
+    'Pour the sauce on top of the cake and let it soak for 30 minutes.',
+    'Serve with ice cream.'
+  ]
+},
+{
+  id:'honeyicecream', name:'Honey Ice Cream (Ninja Creami)', cat:'dessert', catLabel:'Ice Cream',
+  source:"Fatima's notebook",
+  servings:3, servesLabel:'pints', eggs:6, step:1/6, min:1/6, max:3,
+  blurb:'Honey custard ice cream for the Ninja Creami, with kulfi and chocolate variations for one pint.',
+  ingredients:[
+    {q:2, u:'cup', name:'heavy cream', g:238},
+    {q:2, u:'cup', name:'whole milk', g:244},
+    {q:2/3, u:'cup', name:'honey', g:340},
+    {q:6, u:'ct', name:'egg yolks'},
+    {q:0, u:'ct', name:'salt'}
+  ],
+  frostingLabel:'Variations (1 pint)',
+  frosting:[
+    {q:10, u:'ct', name:'cashews, for the kulfi variation'},
+    {min:15, max:20, u:'range', name:'pistachios (pista), for the kulfi variation'},
+    {min:1, max:2, u:'range', name:'cardamom, ground, for the kulfi variation'},
+    {q:0, u:'ct', name:'a handful of chipits, for the chocolate variation'},
+    {min:1, max:2, u:'range', name:'tbsp cocoa powder, for the chocolate variation'}
+  ],
+  steps:[
+    'Combine the cream, milk and honey in a pot until the honey melts and the mixture reaches 170°F.',
+    'Temper the yolks by slowly adding hot milk while whisking (about 2 cups at base size), then add the yolk mixture back to the pot and cook until it reaches 180–185°F.',
+    'Optional: strain. Let cool, then freeze in Creami pints.',
+    'Kulfi variation (1 pint): add 10 cashews, 15–20 pistachios and 1–2 ground cardamom.',
+    'Chocolate variation (1 pint): add a handful of chipits and 1–2 tbsp cocoa powder.'
+  ],
+  note:'Base recipe makes 3 pints. The kulfi and chocolate variation amounts are written for 1 pint.'
 }
+
 ];
 </script>
 <script>
