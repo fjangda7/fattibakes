@@ -1055,7 +1055,7 @@ function fmtNote(ing, scale){
   const parts = [];
   if (ing.divided){
     const [a,b] = ing.divided;
-    if (units === 'grams') parts.push(roundGrams(a*226.8*scale) + ' g to brown + ' + roundGrams(b*226.8*scale) + ' g to melt in after');
+    if (units === 'grams') parts.push(Math.round(a*226.8*scale) + ' g to brown + ' + Math.round(b*226.8*scale) + ' g to melt in after');
     else parts.push(frac(a*scale) + ' ' + plural(a*scale,'cup','cups') + ' to brown + ' + frac(b*scale) + ' ' + plural(b*scale,'cup','cups') + ' to melt in after');
   }
   if (ing.noteScaled){
@@ -1067,7 +1067,7 @@ function fmtNote(ing, scale){
   return parts.length ? ' — ' + parts.join('; ') : '';
 }
 function fmtStep(st, scale){
-  const cupAmt = q => units === 'grams' ? roundGrams(q*226.8*scale) + ' g' : frac(q*scale) + ' ' + plural(q*scale,'cup','cups');
+  const cupAmt = q => units === 'grams' ? Math.round(q*226.8*scale) + ' g' : frac(q*scale) + ' ' + plural(q*scale,'cup','cups');
   return st.replace('{brownButter}', cupAmt(0.5))
            .replace('{remainingButter}', cupAmt(0.25))
            .replace('{cookieCount}', Math.round(16*scale))
