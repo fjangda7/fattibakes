@@ -291,7 +291,7 @@ const RECIPES = [
   frostingLabel:'Frosting',
   frostingServings:12,
   frosting:[
-    {q:4, u:'oz', name:'cream cheese, room temperature', note:'from an 8 oz block'},
+    {q:4, u:'oz', name:'cream cheese, room temperature', note:'block-style'},
     {q:2, u:'tbsp', name:'butter, softened at room temperature (do not melt)'},
     {q:1, u:'cup', name:'powdered sugar', g:120}
   ],
@@ -337,7 +337,7 @@ const RECIPES = [
   frostingLabel:'Icing',
   frostingServings:18,
   frosting:[
-    {q:8, u:'oz', name:'cream cheese, softened', note:'package is 250 g'},
+    {q:8, u:'oz', name:'cream cheese, softened', note:'comes in a 250 g package'},
     {q:0.25, u:'cup', name:'butter, softened', g:227},
     {q:0.5, u:'tsp', name:'vanilla'},
     {q:1, u:'cup', name:'icing sugar', g:120}
@@ -407,7 +407,7 @@ const RECIPES = [
     {q:0.75, u:'cup', name:'unsalted butter, softened', g:227},
     {q:1.13, u:'cup', name:'sugar', g:200},
     {q:3, u:'ct', name:'large eggs, room temperature'},
-    {q:2, u:'tsp', name:'pure vanilla extract', noteScaled:[1,'tsp','plus ',' for the frosting']},
+    {q:2, u:'tsp', name:'pure vanilla extract', noteScaled:[0.75,'tsp','plus ',' for the frosting']},
     {q:0.75, u:'cup', name:'buttermilk, or plain kefir, room temperature', g:245}
   ],
   frostingLabel:'Frosting (whipped cream cheese)',
@@ -422,13 +422,13 @@ const RECIPES = [
     'Preheat the oven to 350°F and line a cupcake/muffin pan with cupcake liners.',
     'In a medium bowl, whisk together flour, baking powder and salt. Set flour mix aside.',
     'In the bowl of an electric mixer, beat butter and sugar on medium-high speed 5 minutes until thick and fluffy, scraping down the bowl as needed.',
-    'Add eggs one at a time, beating well with each addition, then scrape down the bowl. Add 2 tsp vanilla and beat to combine.',
+    'Add eggs one at a time, beating well with each addition, then scrape down the bowl. Add {amt:2:tsp} vanilla and beat to combine.',
     'Reduce mixer speed to medium and add the flour mixture in thirds alternating with the buttermilk, mixing to incorporate with each addition. Scrape down the bowl as needed and beat until just combined and smooth.',
     'Divide the batter evenly into a lined muffin or cupcake pan, filling 2/3 full.',
     'Bake for 20–23 minutes at 350°F, or until a toothpick inserted in the centre comes out clean.',
     'Let them cool in the pan for 5 minutes, then transfer to a wire rack and cool to room temperature before frosting.',
     'In a large mixing bowl with an electric hand mixer, whip the cold heavy cream on high speed (1–2 minutes) until thick, fluffy and spreadable.',
-    'In a second mixing bowl (using the same electric mixer — no need to wash it), beat cream cheese and powdered sugar. Start on low speed to incorporate, then beat on high speed for 2 minutes until creamy and whipped, then beat in 1 tsp vanilla extract.',
+    'In a second mixing bowl (using the same electric mixer — no need to wash it), beat cream cheese and powdered sugar. Start on low speed to incorporate, then beat on high speed for 2 minutes until creamy and whipped, then beat in {amt:0.75:tsp} vanilla extract.',
     'Use a spatula to gently fold the whipped cream into the cream cheese mix until well blended.',
     'Pipe onto cooled cupcakes or cover and refrigerate until ready to use.'
   ],
@@ -468,7 +468,7 @@ const RECIPES = [
     'Heat the olive oil and butter in a large pot over medium heat; once the butter melts, add the bell pepper, jalapeño and garlic and sauté 2–3 minutes.',
     'Add the ground beef with all the spices — chili powder, smoked paprika, cumin, coriander, oregano, salt, black pepper, onion powder and cayenne — breaking up the meat as it browns for a few minutes.',
     'Stir in the beef broth, brown sugar, fire-roasted tomatoes, tomato sauce and Worcestershire sauce; bring to a boil, then lower the heat, cover and simmer 35–45 minutes.',
-    'Add both cans of beans, stir, cover again and cook 20–30 minutes more.',
+    'Add the beans (both kinds), stir, cover again and cook 20–30 minutes more.',
     'Stir in the cilantro, taste and adjust the seasoning.',
     'Serve in bowls with optional toppings: green onions, sour cream, cheddar cheese, more cilantro, a squeeze of lime, and corn chips for dipping.'
   ]
@@ -597,7 +597,7 @@ const RECIPES = [
   ],
   steps:[
     'Whisk the flour, sugar and salt in a large bowl. Toss in the butter pieces to coat; rub the butter in quickly with fingertips and palms until smashed into the flour — some flat thin pieces, some pea-size.',
-    'Stir the ice water (and vodka if using) with the lemon juice; drizzle over the dough and mix with a fork into shaggy pieces; knead in the bowl a couple of times — it looks dry, which is right. Turn the large clumps onto a surface; drizzle 1 tbsp ice water over the bits left in the bowl, knead together, and add to the dough.',
+    'Stir the ice water (and vodka if using) with the lemon juice; drizzle over the dough and mix with a fork into shaggy pieces; knead in the bowl a couple of times — it looks dry, which is right. Turn the large clumps onto a surface; drizzle {amt:1:tbsp} ice water over the bits left in the bowl, knead together, and add to the dough.',
     'Divide the dough in half; press each half into a ¾-inch-thick block, cut into 4 pieces, stack, and press flat again; form a ¾-inch disk, wrap tightly, and press the edges smooth through the plastic. Chill at least 2 hours, preferably overnight.',
     'Toss the blueberries with the cornstarch, lemon zest, lemon juice, salt and sugar; let sit 30 minutes to draw out the juices.',
     'Let the dough soften 5 minutes at room temperature; roll each disk on a lightly floured surface to ⅛-inch thick (about a 16-inch round). Chill one round on a parchment-lined sheet; cut the other into twelve 1-inch strips and chill on parchment.',
@@ -720,12 +720,12 @@ const RECIPES = [
     'Fry the gond in ghee on medium flame until it puffs up, then crush it.',
     'Fry the almonds and cashews, then cut each into halves.',
     'Fry the raisins last, then mix the gond, almonds, cashews, raisins and coconut together.',
-    'In a tablespoon of ghee, mix the pumpkin, watermelon, sunflower, flax and sesame seeds together and fry 2 to 3 minutes.',
+    'In {amt:1:tbsp} ghee, mix the pumpkin, watermelon, sunflower, flax and sesame seeds together and fry 2 to 3 minutes.',
     'Pulse the pitted dates in a chopper, then fry them in the ghee for 2–3 minutes until softened.',
     'Add all the nut, coconut and seed mixtures to the dates and mix well.',
     'Spread it in a dish, freeze for half an hour, then cut into small pieces.'
   ],
-  note:'Whole batch is about 1,890 g — roughly 423 kcal and 7.8 g protein per 100 g, so a 27 g piece is about 114 kcal and 2.2 g protein.'
+  note:'This batch is about {grams:1890} — roughly 423 kcal and 7.8 g protein per 100 g, so a 27 g piece is about 114 kcal and 2.2 g protein.'
 },
 {
   id:'sourdough', name:'Sourdough Starter Care + Beginner Loaf', cat:'breakfast', catLabel:'Bread',
@@ -734,9 +734,9 @@ const RECIPES = [
   blurb:'Pra Kriti’s fridge feeding schedule and beginner loaf, with the Grant Bakes video method — one recipe for starter care and baking day.',
   ingredientsLabel:'Starter care — fridge feeding (every 1–2 weeks)',
   ingredients:[
-    {q:50, u:'g', name:'sourdough starter'},
-    {q:100, u:'g', name:'water'},
-    {q:100, u:'g', name:'unbleached flour'}
+    {q:50, u:'g', name:'sourdough starter', fixed:true, note:'same fridge feed at every batch size'},
+    {q:100, u:'g', name:'water', fixed:true},
+    {q:100, u:'g', name:'unbleached flour', fixed:true}
   ],
   frostingLabel:'Overnight feed + beginner loaf',
   frosting:[
@@ -753,7 +753,7 @@ const RECIPES = [
     'Repeat that exact fridge feeding every 1 to 2 weeks to keep the starter alive and healthy. Keep it in the fridge whenever you are not using it; if it looks hungry or low, feed it 1:1:1 (starter : flour : water).',
     'Night before baking: take the starter out of the fridge and feed it for the loaves you are making — for 1 loaf, 25–50 g starter with 50 g flour and 50 g water (that gives the ~100 g the loaf needs, plus a little extra to save); for 2 loaves, 50 g starter with 100 g flour and 100 g water. Cover loosely, mark the level, and leave on the counter 6–8 hours until roughly doubled.',
     'Winter tip: in a cold kitchen, rest the jar on a folded kitchen towel inside a closed pantry or cupboard, and expect about 8 hours to reach peak rise.',
-    'Mix the dough: stir 100 g active starter into 300 g water until dissolved (put any leftover starter back in the fridge for next time). Add 450 g flour and 10 g salt and mix until no dry flour remains — shaggy and sticky is normal. Cover and rest 30 minutes.',
+    'Mix the dough: stir {grams:100} active starter into {grams:300} water until dissolved (put any leftover starter back in the fridge for next time). Add {grams:450} flour and {grams:10} salt and mix until no dry flour remains — shaggy and sticky is normal. Cover and rest 30 minutes.',
     'Stretch and folds: with a wet hand, stretch each of the four sides of the dough up and fold it over the centre. Cover and rest 30 minutes; repeat for 3 sets total (Pra Kriti’s card does 4 sets, about 2 hours).',
     'Bulk fermentation: cover and let the dough rise at room temperature until roughly doubled — about 4 hours on Pra Kriti’s card, 5–8 hours in the Grant Bakes video depending on kitchen temperature.',
     'Preshape: tip the dough onto an unfloured counter, smooth side up, and cup-and-pull it in a circle into a tight ball. Rest uncovered 30 minutes.',
@@ -763,7 +763,7 @@ const RECIPES = [
     'Lower the dough into the hot Dutch oven on its parchment. Bake 20 minutes with the lid on, then 15–25 minutes with the lid off, until golden to dark brown. Cool on a rack at least 1 hour before slicing.',
     'Troubleshooting from Pra Kriti’s card: dough too wet, add a little more flour; too dry, add a splash of water. A weighing scale makes feeding and baking much easier.'
   ],
-  note:'Base amounts make 1 loaf; the + button scales to 2 loaves (and the overnight feed doubles with it, matching the 2-loaf row). Starter care and loaf card from Pra Kriti, who shared the starter; loaf method follows Grant Bakes, “The BEST Beginner Sourdough Bread Tutorial on YouTube” (youtu.be/CTuGXdyrWUo).'
+  note:'Base amounts make 1 loaf; the + button scales to 2 loaves (the overnight feed and dough amounts in the steps scale with it; the fridge feed stays 50 g starter + 100 g water + 100 g flour). Starter care and loaf card from Pra Kriti, who shared the starter; loaf method follows Grant Bakes, “The BEST Beginner Sourdough Bread Tutorial on YouTube” (youtu.be/CTuGXdyrWUo).'
 },
 {
   id:'channadaal', name:"Mom's Channa Daal", cat:'dinner', catLabel:'Dinner',
@@ -775,7 +775,7 @@ const RECIPES = [
     {q:1, u:'lb', name:'veal with bone'},
     {q:0.75, u:'cup', name:'channa daal', g:200},
     {q:1.5, u:'cup', name:'water', g:240},
-    {q:2, u:'ct', name:'tomatoes', note:'or ½–¾ cup tomato sauce/passata — see note'},
+    {q:2, u:'ct', name:'tomatoes', note:'or tomato sauce/passata instead — see note below'},
     {q:0.75, u:'tsp', name:'salt'},
     {q:0.25, u:'tsp', name:'haldi (turmeric)'},
     {q:1, u:'tsp', name:'chilli powder'},
@@ -796,7 +796,7 @@ const RECIPES = [
     'Meanwhile, fry the onion, cinnamon stick and black cardamom in oil.',
     'When the Instant Pot is done, add the garam masala, then pour in the fried onion oil mixture (tarka). Stir and serve.'
   ],
-  note:'Tomato sauce swap: use ½–¾ cup tomato sauce/passata instead of the 2 tomatoes, and reduce the water to 1¼ cups since the sauce is already liquidy (add a splash after pressure cooking if it is too thick). If the sauce is salted, start with ½ tsp salt and adjust at the end; if it tastes sharp, a tiny pinch of sugar balances it.'
+  note:'Tomato sauce swap: use {cupsRange:0.5:0.75:245} tomato sauce/passata instead of the {count:2} tomato(es), and reduce the water to {cups:1.25:300} since the sauce is already liquidy (add a splash after pressure cooking if it is too thick). If the sauce is salted, start with {amt:0.5:tsp} salt and adjust at the end; if it tastes sharp, a tiny pinch of sugar balances it.'
 },
 {
   id:'brownbutterbanana', name:'Brown Butter Banana Bread', cat:'dessert', catLabel:'Bread',
@@ -907,7 +907,7 @@ const RECIPES = [
     {q:6, u:'ct', name:'egg yolks'},
     {q:0, u:'ct', name:'salt'}
   ],
-  frostingLabel:'Variations (1 pint)',
+  frostingLabel:'Variations (base amounts for 1 pint)',
   frosting:[
     {q:10, u:'ct', name:'cashews, for the kulfi variation'},
     {min:15, max:20, u:'range', name:'pistachios (pista), for the kulfi variation'},
@@ -917,12 +917,12 @@ const RECIPES = [
   ],
   steps:[
     'Combine the cream, milk and honey in a pot until the honey melts and the mixture reaches 170°F.',
-    'Temper the yolks by slowly adding hot milk while whisking (about 2 cups at base size), then add the yolk mixture back to the pot and cook until it reaches 180–185°F.',
+    'Temper the yolks by slowly adding hot milk while whisking (about {cups:2:480} of the hot mixture), then add the yolk mixture back to the pot and cook until it reaches 180–185°F.',
     'Optional: strain. Let cool, then freeze in Creami pints.',
-    'Kulfi variation (1 pint): add 10 cashews, 15–20 pistachios and 1–2 ground cardamom.',
-    'Chocolate variation (1 pint): add a handful of chipits and 1–2 tbsp cocoa powder.'
+    'Kulfi variation: add {count:10} cashews, {range:15:20} pistachios and {range:1:2} ground cardamom (amounts match the batch size above; base amounts are for 1 pint).',
+    'Chocolate variation: add a handful of chipits and {range:1:2:tbsp} cocoa powder (amounts match the batch size above; base amounts are for 1 pint).'
   ],
-  note:'Base recipe makes 3 pints. The kulfi and chocolate variation amounts are written for 1 pint.'
+  note:'Base recipe makes 3 pints. The kulfi and chocolate variation amounts are written for 1 pint at base size and scale with the batch you pick.'
 }
 ,
 {
@@ -1002,6 +1002,7 @@ function roundGrams(g){
 }
 function plural(n, one, many){ return n <= 1 ? one : many; }
 function fmtAmount(ing, scale, units){
+  if (ing.fixed) scale = 1;
   if (ing.u === 'range'){
     const a = frac(ing.min*scale), b = frac(ing.max*scale);
     return (a===b ? a : a + '–' + b) + ' ' + ing.name;
@@ -1052,6 +1053,7 @@ function fmtAmount(ing, scale, units){
   return ing.name;
 }
 function fmtNote(ing, scale){
+  if (ing.fixed) scale = 1;
   const parts = [];
   if (ing.divided){
     const [a,b] = ing.divided;
@@ -1068,10 +1070,31 @@ function fmtNote(ing, scale){
 }
 function fmtStep(st, scale){
   const cupAmt = q => units === 'grams' ? Math.round(q*226.8*scale) + ' g' : frac(q*scale) + ' ' + plural(q*scale,'cup','cups');
+  const spoon = (q, u) => {
+    const v = q*scale;
+    if (u === 'tbsp') return v < 0.5 ? frac(v*3) + ' tsp' : frac(v) + ' tbsp';
+    return v < 0.06 ? 'a pinch' : frac(v) + ' tsp';
+  };
   return st.replace('{brownButter}', cupAmt(0.5))
            .replace('{remainingButter}', cupAmt(0.25))
            .replace('{cookieCount}', Math.round(16*scale))
-           .replace('{sheetCount}', Math.round(2*scale));
+           .replace('{sheetCount}', Math.round(2*scale))
+           .replace(/\{amt:([\d.]+):(tsp|tbsp)\}/g, (m, q, u) => spoon(parseFloat(q), u))
+           .replace(/\{grams:([\d.]+)\}/g, (m, q) => roundGrams(parseFloat(q)*scale) + ' g')
+           .replace(/\{count:([\d.]+)\}/g, (m, q) => String(Math.round(parseFloat(q)*scale)))
+           .replace(/\{range:([\d.]+):([\d.]+)(?::(tsp|tbsp))?\}/g, (m, a, b, u) => {
+             const lo = parseFloat(a)*scale, hi = parseFloat(b)*scale;
+             const f = v => u ? spoon(v/scale, u).replace(/ (tsp|tbsp)$/, '') : frac(v);
+             return f(lo) + '–' + f(hi) + (u ? ' ' + u : '');
+           })
+           .replace(/\{cupsRange:([\d.]+):([\d.]+):([\d.]+)\}/g, (m, a, b, g) =>
+             units === 'grams'
+               ? Math.round(parseFloat(a)*parseFloat(g)*scale/5)*5 + '–' + Math.round(parseFloat(b)*parseFloat(g)*scale/5)*5 + ' g'
+               : frac(parseFloat(a)*scale) + '–' + frac(parseFloat(b)*scale) + ' cups')
+           .replace(/\{cups:([\d.]+):([\d.]+)\}/g, (m, q, g) =>
+             units === 'grams'
+               ? roundGrams(parseFloat(g)*scale) + ' g'
+               : frac(parseFloat(q)*scale) + ' ' + plural(parseFloat(q)*scale, 'cup', 'cups'));
 }
 function approx(n){ return Math.abs(n - Math.round(n)) < 1e-9 ? String(Math.round(n)) : '~' + Math.round(n); }
 
@@ -1080,7 +1103,9 @@ let cat = 'all';
 let query = '';
 let scales = {};   // recipe id -> scale
 let activeStep = {}; // recipe id -> active step index (-1 = none)
-RECIPES.forEach(r => { scales[r.id] = 1; activeStep[r.id] = -1; });
+let discardOn = {}; // recipe id -> sourdough discard toggle
+let currentRecipeId = null;
+RECIPES.forEach(r => { scales[r.id] = 1; activeStep[r.id] = -1; discardOn[r.id] = false; });
 
 const grid = document.getElementById('grid');
 const empty = document.getElementById('empty');
@@ -1142,7 +1167,46 @@ function vanillaNote(scale){
     : frac(1.5*scale) + ' ' + plural(1.5*scale,'cup','cups');
   return 'Optional: fold in ' + amt + ' of chopped strawberries (for ' + approx(18*scale) + ' cupcakes) with the batter.';
 }
+
+// Sourdough discard adjustments for baking recipes: base discard grams at 1x batch,
+// what liquid to reduce, and a recipe-specific note. Discard is roughly half flour,
+// half water by weight, so flour and liquid each drop by half the discard weight.
+const DISCARD = {
+  redvelvet:        {g:100, liquid:'buttermilk/hot water', note:'Keep the baking soda and vinegar as written — they balance the tang.'},
+  carrot:           {g:120, liquid:'oil/pineapple juice', note:'Keep baking powder and soda as written.'},
+  chocolate:        {g:100, liquid:'milk/hot water', note:'Keep baking soda/powder as written; the tang suits the cocoa.'},
+  vanilla:          {g:100, liquid:'milk', note:'Keep baking powder as written; expect a very slight tang.'},
+  lemonloaf:        {g:100, liquid:'milk/yogurt', note:'Keep baking powder as written; discard tang pairs well with lemon.'},
+  bacookies:        {g:80,  liquid:'butter (melt-in portion)', liquidHalf:true, note:'Cookies have little liquid, so only reduce butter by a quarter of the discard weight; chill the dough well. Keep baking soda as written.'},
+  blueberrypie:     {g:60,  liquid:'ice water in the crust', note:'Add discard to the crust flour before cutting in butter; keep the filling unchanged.'},
+  stickydate:       {g:100, liquid:'date soaking liquid/milk', note:'Keep baking soda as written — it also softens the dates.'},
+  pumpkinpudding:   {g:100, liquid:'milk/cream in the batter', note:'Keep leavening as written.'},
+  brownbutterbanana:{g:120, liquid:'banana/milk (just hold back a little banana)', note:'Keep baking soda at 1 tsp, or bump it slightly if your discard is very sharp.'},
+  usamamomcookies:  {g:80,  liquid:'butter', liquidHalf:true, note:'Cookies have little liquid, so only reduce butter by a quarter of the discard weight; chill the dough. Keep baking soda as written.'},
+  stickytoffeenosugar:{g:100, liquid:'milk', note:'Keep baking soda as written — it softens the dates too.'}
+};
+function discardAmt(grams, scale, perCup){
+  const g = grams*scale;
+  if (units === 'grams') return roundGrams(g) + ' g';
+  const cups = g/perCup;
+  if (cups < 0.2) return frac(cups*16) + ' tbsp';
+  return frac(cups) + ' ' + plural(cups,'cup','cups');
+}
+function discardHTML(r, s){
+  const d = DISCARD[r.id];
+  if (!d) return '';
+  if (!discardOn[r.id]) return '';
+  const flourCut = d.g/2;
+  const liquidCut = d.liquidHalf ? d.g/4 : d.g/2;
+  return `<div class="note" style="border-style:solid;">
+    <strong>With sourdough discard:</strong> whisk in ${discardAmt(d.g, s, 240)} sourdough discard with the wet ingredients.
+    Reduce flour by ${discardAmt(flourCut, s, 120)} and reduce ${d.liquid} by ${discardAmt(liquidCut, s, 240)} (discard is about half flour, half water).
+    ${d.note} Bake as written; check a few minutes early the first time.
+  </div>`;
+}
+
 function openRecipe(id){
+  currentRecipeId = id;
   const r = RECIPES.find(x=>x.id===id);
   const s = scales[id];
   const makes = approx(r.servings*s);
@@ -1151,7 +1215,7 @@ function openRecipe(id){
   const frostLabel = r.frostingLabel
     ? r.frostingLabel + (r.frostingServings ? ' (for ' + approx(r.frostingServings*s) + ')' : '')
     : '';
-  const note = r.note ? (r.id==='vanilla' ? vanillaNote(s) : r.note) : '';
+  const note = r.note ? (r.id==='vanilla' ? vanillaNote(s) : fmtStep(r.note, s)) : '';
   sheetInner.innerHTML = `
     <div class="top-row">
       <span class="tag ${r.cat}">${r.catLabel}</span>
@@ -1166,10 +1230,12 @@ function openRecipe(id){
         <button id="plusBtn" type="button" ${s>=r.max-1e-9?'disabled':''} aria-label="Bigger batch">+</button>
       </div>
       <button class="copy-btn" id="copyBtn" type="button">⧉ Copy ingredients</button>
+      ${DISCARD[r.id] ? `<button class="copy-btn" id="discardBtn" type="button" aria-pressed="${discardOn[id]}">${discardOn[id] ? '✓ ' : ''}Sourdough discard</button>` : ''}
     </div>
     <h4>${r.ingredientsLabel||'Ingredients'}</h4>
     ${ingListHTML(r.ingredients, s)}
     ${r.frosting ? `<h4>${frostLabel}</h4>${ingListHTML(r.frosting, s)}` : ''}
+    ${discardHTML(r, s)}
     <h4>Steps <span style="text-transform:none; letter-spacing:0; color:var(--ink-soft); font-weight:400;">— tap one to keep your place</span></h4>
     <ol class="steps" id="stepsList">
       ${r.steps.map((st0,i)=>{ const st = fmtStep(st0, s);
@@ -1184,13 +1250,15 @@ function openRecipe(id){
   document.getElementById('minusBtn').addEventListener('click', ()=>{ scales[id]=Math.max(r.min, +(s-r.step).toFixed(4)); openRecipe(id); });
   document.getElementById('plusBtn').addEventListener('click', ()=>{ scales[id]=Math.min(r.max, +(s+r.step).toFixed(4)); openRecipe(id); });
   document.getElementById('copyBtn').addEventListener('click', ev=>copyIngredients(r, ev.target));
+  const dBtn = document.getElementById('discardBtn');
+  if (dBtn) dBtn.addEventListener('click', ()=>{ discardOn[id] = !discardOn[id]; openRecipe(id); });
   document.querySelectorAll('#stepsList li').forEach(li=>li.addEventListener('click', ()=>{
     const i = +li.dataset.i;
     activeStep[id] = (activeStep[id]===i) ? -1 : i;
     openRecipe(id);
   }));
 }
-function closeRecipe(){ overlay.classList.remove('open'); }
+function closeRecipe(){ overlay.classList.remove('open'); currentRecipeId = null; }
 overlay.addEventListener('click', e=>{ if (e.target===overlay) closeRecipe(); });
 document.addEventListener('keydown', e=>{ if (e.key==='Escape') closeRecipe(); });
 function copyIngredients(r, btn){
@@ -1225,6 +1293,7 @@ function setUnits(u){
   document.getElementById('gramsBtn').classList.toggle('on', u==='grams');
   document.getElementById('cupsBtn').classList.toggle('on', u==='cups');
   renderGrid();
+  if (overlay.classList.contains('open') && currentRecipeId) openRecipe(currentRecipeId);
 }
 renderChips(); renderGrid(); renderStats();
 </script>
